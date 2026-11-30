@@ -710,7 +710,7 @@
             "name": "Can I use MuleGuard in Anypoint Studio 7.x without VS Code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Add io.github.niranjanpotter:muleguard-maven-plugin:1.1.0 to your pom.xml and run mvn muleguard:check or Maven test inside Anypoint Studio."
+              "text": "Yes. Add io.github.niranjanpotter:muleguard-maven-plugin:1.1.0 inside <build><plugins> in pom.xml (no <dependencies> entry needed) and run mvn muleguard:check in Anypoint Studio's built-in Terminal."
             }
           },
           {
@@ -972,7 +972,7 @@
                 Published under <code>io.github.niranjanpotter</code> on Maven Central. Zero Eclipse plugins needed in Anypoint Studio 7.x.
               </p>
               <ul style="padding-left:18px; line-height:1.65; font-size:0.88rem; color:var(--text); margin:0 0 16px;">
-                <li><strong>Native to Anypoint Studio:</strong> Trigger automatically via <em>Run As ➔ Maven test</em> or <code>mvn muleguard:check</code>.</li>
+                <li><strong>Native to Anypoint Studio:</strong> Run <code>mvn muleguard:check</code> in Studio's built-in Terminal (or set up a 1-click External Tool) — zero <code>&lt;dependencies&gt;</code> needed.</li>
                 <li><strong>Full v1.1.0 Rule Parity:</strong> Workspace-wide <code>flow-ref</code>, APIkit &amp; MUnit intelligence, <code>.muleguard.json</code> &amp; baseline support.</li>
                 <li><strong>Automated Quality Gates:</strong> Enforce <code>&lt;failOnError&gt;true&lt;/failOnError&gt;</code> and <code>&lt;minScore&gt;80&lt;/minScore&gt;</code> in pull requests.</li>
                 <li><strong>Rich Build Artifacts:</strong> Generates <code>muleguard-report.html</code>, <code>.json</code>, <code>.sarif</code> (SARIF 2.1.0) &amp; <code>muleguard-score.svg</code>.</li>
@@ -993,7 +993,10 @@
 
         <!-- TAB 1 (DEFAULT): VS CODE & ACB -->
         <div class="tab-pane active" id="tab-vscode" role="tabpanel">
-          <h3 style="margin-top:0;">First 60 Seconds in VS Code &amp; Anypoint Code Builder</h3>
+          <h3 style="margin-top:0;">First 60 Seconds in VS Code &amp; Anypoint Code Builder (ACB)</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin:0 0 12px;">
+            Works identically in <strong>VS Code</strong> and <strong>Anypoint Code Builder (Desktop &amp; Cloud IDE)</strong> via the same Extensions sidebar:
+          </p>
           <ol class="step-list">
             <li>Open VS Code or Anypoint Code Builder and press <kbd>Ctrl+Shift+X</kbd> (<kbd>Cmd+Shift+X</kbd> on macOS) to open the <strong>Extensions</strong> view.</li>
             <li>Search for <strong><code>MuleGuard</code></strong> or <strong><code>MuleSoft Code Review</code></strong> (Publisher: <code>niranjanpotter</code>) and click <strong>Install</strong>.</li>
@@ -1020,9 +1023,9 @@
             Every Anypoint Studio Mule 4 project is an Apache Maven project — you can enforce all MuleGuard rules in 60 seconds without installing any Eclipse plugins.
           </p>
 
-          <h4>Step 1: Add the plugin to your project's <code>pom.xml</code></h4>
+          <h4>Step 1: Add the plugin to your project's <code>pom.xml</code> (No <code>&lt;dependencies&gt;</code> Entry Needed)</h4>
           <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:6px;">
-            Place this inside <code>&lt;build&gt;&lt;plugins&gt;</code> (<code>1.1.0</code> with full rule parity, or check the Maven Central link above for the newest published version):
+            In Studio's <strong>Package Explorer</strong>, open <code>pom.xml</code> (bottom <code>pom.xml</code> XML tab) and paste this inside <code>&lt;build&gt;&lt;plugins&gt;</code>. MuleGuard is a build-time plugin only — nothing gets added to <code>&lt;dependencies&gt;</code> or your deployable Mule <code>.jar</code>:
           </p>
           <div class="code-container">
             <div class="code-toolbar">
@@ -1035,33 +1038,38 @@
     &lt;version&gt;1.1.0&lt;/version&gt;
     &lt;executions&gt;
         &lt;execution&gt;
+            &lt;phase&gt;test&lt;/phase&gt;
             &lt;goals&gt;
                 &lt;goal&gt;check&lt;/goal&gt;
             &lt;/goals&gt;
         &lt;/execution&gt;
     &lt;/executions&gt;
     &lt;configuration&gt;
-        &lt;minScore&gt;80&lt;/minScore&gt;
-        &lt;failOnError&gt;true&lt;/failOnError&gt;
-        &lt;generateSarif&gt;true&lt;/generateSarif&gt;
+        &lt;minScore&gt;75&lt;/minScore&gt;
+        &lt;failOnError&gt;false&lt;/failOnError&gt;
+        &lt;skip&gt;false&lt;/skip&gt;
     &lt;/configuration&gt;
 &lt;/plugin&gt;</code></pre>
           </div>
 
-          <h4>Step 2: Run the scan</h4>
+          <h4>Step 2: Run MuleGuard Inside Anypoint Studio 7.x</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:6px;">
+            Save <code>pom.xml</code> (<kbd>Ctrl+S</kbd>). Since Anypoint Studio hides Eclipse's generic Maven menu, use any of these verified methods:
+          </p>
           <ul class="step-list">
-            <li><strong>CLI / Terminal:</strong> Run <code>mvn muleguard:check</code> in Studio's built-in Terminal or shell.</li>
-            <li><strong>Automatic on Test:</strong> Right-click project in Studio ➔ <strong>Run As</strong> ➔ <strong>Maven test</strong>.</li>
-            <li><strong>Standalone Studio Run:</strong> Right-click project ➔ <strong>Run As</strong> ➔ <strong>Maven build...</strong> ➔ Goals: <code>muleguard:check</code> ➔ <strong>Run</strong>.</li>
+            <li><strong>Method A — Built-In Studio Terminal (Fastest):</strong> Right-click your project in <strong>Package Explorer</strong> ➔ <strong>Show In</strong> ➔ <strong>Terminal</strong> <em>(or <strong>Window ➔ Show View ➔ Other... ➔ Terminal</strong>)</em> and run: <code>mvn muleguard:check</code></li>
+            <li><strong>Method B — Zero-Config One-Off Scan (No <code>pom.xml</code> Edit):</strong> Run <code>mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.0:check</code> inside Studio's Terminal.</li>
+            <li><strong>Method C — Permanent 1-Click Toolbar Button:</strong> Open <strong>Run ➔ External Tools ➔ External Tools Configurations... ➔ Program</strong>, set <strong>Location</strong> to your <code>mvn.cmd</code> / <code>mvn</code>, <strong>Working Directory</strong> to <code>${project_loc}</code>, and <strong>Arguments</strong> to <code>muleguard:check</code> ➔ <strong>Apply</strong> ➔ <strong>Run</strong>.</li>
+            <li><strong>Method D — Automatic on MUnit Runs:</strong> Because <code>&lt;phase&gt;test&lt;/phase&gt;</code> is bound above, <strong>Run As ➔ MUnit</strong> triggers MuleGuard automatically during the test phase.</li>
           </ul>
 
-          <h4>Step 3: Inspect Generated Reports under <code>target/</code></h4>
+          <h4>Step 3: Open the Report Inside Studio</h4>
           <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">
-            Every run prints findings cleanly to the console and generates 4 artifacts:
-            <code>target/muleguard-report.html</code> (visual audit dashboard),
-            <code>target/muleguard-report.json</code> (machine-readable findings),
-            <code>target/muleguard-report.sarif</code> (SARIF 2.1.0 for GitHub Code Scanning / Sonar), and
-            <code>target/muleguard-score.svg</code> (health score badge).
+            After the scan finishes, select your project in <strong>Package Explorer</strong>, press <kbd>F5</kbd> (Refresh), expand <code>target/</code>, right-click <code>muleguard-report.html</code> ➔ <strong>Open With ➔ Web Browser</strong>. All 4 artifacts are generated automatically on every run:
+            <code>target/muleguard-report.html</code>,
+            <code>target/muleguard-report.json</code>,
+            <code>target/muleguard-report.sarif</code> (SARIF 2.1.0), and
+            <code>target/muleguard-score.svg</code>.
           </p>
 
           <div class="terminal-mockup">
@@ -1112,7 +1120,7 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
       - name: Run MuleGuard Static Analysis
-        run: mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.0:check -Dmuleguard.failOnError=true -Dmuleguard.minScore=80 -Dmuleguard.generateSarif=true
+        run: mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.0:check -Dmuleguard.failOnError=true -Dmuleguard.minScore=80
       - name: Upload SARIF to GitHub Security Tab
         if: always()
         uses: github/codeql-action/upload-sarif@v3
@@ -1740,7 +1748,7 @@ jobs:
 
         <div class="faq-item">
           <h3>Q: Can I use it in Anypoint Studio 7.x without switching to VS Code?</h3>
-          <p><strong>Yes!</strong> Add <code>io.github.niranjanpotter:muleguard-maven-plugin:1.1.0</code> to your <code>pom.xml</code> and run <code>mvn muleguard:check</code> or <em>Run As ➔ Maven test</em> inside Anypoint Studio with full v1.1.0 rule parity.</p>
+          <p><strong>Yes!</strong> Add <code>io.github.niranjanpotter:muleguard-maven-plugin:1.1.0</code> inside <code>&lt;build&gt;&lt;plugins&gt;</code> in your <code>pom.xml</code> (no <code>&lt;dependencies&gt;</code> entry needed) and run <code>mvn muleguard:check</code> in Anypoint Studio's built-in Terminal (<strong>Show In ➔ Terminal</strong>) or trigger via MUnit with full v1.1.0 rule parity.</p>
         </div>
 
         <div class="faq-item">

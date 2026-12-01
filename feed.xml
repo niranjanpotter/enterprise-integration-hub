@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Enterprise Integration Hub — Free Browser Tools &amp; 2026 Platform Radar</title>
+    <link>https://niranjanpotter.dpdns.org/</link>
+    <atom:link href="https://niranjanpotter.dpdns.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>100% client-side Integration Architect utilities: Offline JWT Inspector, Auto JSON-to-DataWeave/Workato/SAP Groovy Mapper, MuleGuard, and 2026 Platform Radar.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 10:00:00 +0000</lastBuildDate>
+    <item>
+      <title>I built the tools I wish I had as an Integration Architect — Niranjan Potter</title>
+      <link>https://niranjanpotter.dpdns.org/</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>100% browser-based Integration Architect tools: Offline JWT Inspector, 2026 Platform Radar (MuleSoft, Workato, SAP), ADR Generator &amp; Sprint Estimator.</description>
+    </item>
+    <item>
+      <title>Auto JSON-to-JSON Mapper → DataWeave 2.0, Workato Formula &amp; SAP CPI Groovy Generator</title>
+      <link>https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>100% offline JSON-to-JSON semantic mapper: auto-match fields to generate null-safe MuleSoft DataWeave 2.0, Workato formulas &amp; SAP CPI Groovy.</description>
+    </item>
+    <item>
+      <title>Integration Delivery &amp; Sprint Estimator for Architects &amp; Managers</title>
+      <link>https://niranjanpotter.dpdns.org/integration-delivery-sprint-estimator.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/integration-delivery-sprint-estimator.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Estimate integration delivery sprints accurately: factor in connected systems, ERP complexity, mTLS/PCI security &amp; a 35% QA load-testing buffer.</description>
+    </item>
+    <item>
+      <title>Integration Pattern Advisor &amp; Free Markdown ADR Generator</title>
+      <link>https://niranjanpotter.dpdns.org/integration-pattern-advisor-adr-generator.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/integration-pattern-advisor-adr-generator.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Pick workload constraints, avoid costly integration mistakes &amp; copy a ready-to-use Markdown Architecture Decision Record for Confluence or GitHub.</description>
+    </item>
+    <item>
+      <title>Free Offline JSON to OpenAPI 3.0 &amp; RAML 1.0 Schema Generator</title>
+      <link>https://niranjanpotter.dpdns.org/json-to-openapi-raml-schema-generator.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/json-to-openapi-raml-schema-generator.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Paste any JSON payload and generate clean OpenAPI 3.0 schemas or RAML 1.0 DataTypes offline in your browser with zero server storage.</description>
+    </item>
+    <item>
+      <title>Mule 4 &amp; 6-Field Quartz Cron Expression Builder</title>
+      <link>https://niranjanpotter.dpdns.org/mule4-quartz-cron-expression-builder.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/mule4-quartz-cron-expression-builder.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Translate 5-field Linux and 6-field Quartz/Mule 4 cron expressions into plain English and copy-ready Mule 4 Scheduler XML in one click.</description>
+    </item>
+    <item>
+      <title>MuleGuard v1.1.0 — Free Offline MuleSoft Code Review &amp; Security Suite</title>
+      <link>https://niranjanpotter.dpdns.org/muleguard.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/muleguard.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Complete first-time launch guide for MuleGuard (v1.1.0) by Niranjan Potter. 100% free &amp; offline MuleSoft Mule 4 static analysis, security guardrails, DataWeave hover intelligence, shortcuts, snippets &amp; Maven CI/CD quality gates.</description>
+    </item>
+    <item>
+      <title>MuleSoft vs Workato vs Salesforce vs SAP (2026 Honest Comparison)</title>
+      <link>https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Honest 2026 comparison of MuleSoft, Workato, Salesforce &amp; SAP Integration Suite based on official docs—architecture, pricing &amp; when to choose each.</description>
+    </item>
+    <item>
+      <title>JWT Inspector - 100% Client-Side Offline Token Decoder</title>
+      <link>https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>100% browser-only JWT decoder and security auditor. Inspect headers, claims &amp; expiry safely without sending production tokens to any server.</description>
+    </item>
+    <item>
+      <title>100% Offline JSON PII Log Scrubber &amp; DataWeave 2.0 Masking Script</title>
+      <link>https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Scrub emails, credit cards, SSNs &amp; Bearer tokens from JSON logs locally in your browser and copy a recursive DataWeave 2.0 PII masking script.</description>
+    </item>
+    <item>
+      <title>Free REST / JSON to MCP (Model Context Protocol) Tool Schema Generator</title>
+      <link>https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Convert any REST JSON payload into a Model Context Protocol (MCP) tool inputSchema with MuleSoft Agent Fabric &amp; Workato VUA config in-browser.</description>
+    </item>
+  </channel>
+</rss>

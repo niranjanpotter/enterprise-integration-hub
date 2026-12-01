@@ -15,6 +15,6 @@
 - [Free REST / JSON to MCP (Model Context Protocol) Tool Schema Generator](https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator.html): Convert any REST JSON payload into a Model Context Protocol (MCP) tool inputSchema with MuleSoft Agent Fabric & Workato VUA config in-browser.
 
 ## Companion MuleSoft Learning & Interview Ecosystem
-- [MuleSoft Engineering Blog — 43 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
+- [MuleSoft Engineering Blog — 45 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
 - [320 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 46 curriculum modules.
 - [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)

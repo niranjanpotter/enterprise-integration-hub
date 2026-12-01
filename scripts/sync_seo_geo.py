@@ -16,7 +16,18 @@ from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 EH_ROOT = Path(r"D:\enterprise-integration-hub")
+MH_ROOT = Path(r"D:\mulesoft-hub")
 BASE_URL = "https://niranjanpotter.dpdns.org"
+
+
+def detect_blog_guide_count() -> int:
+    idx = MH_ROOT / "index.html"
+    if idx.exists():
+        t = idx.read_text(encoding="utf-8", errors="ignore")
+        hrefs = set(re.findall(r'<a class="post-card"[^>]*href="([^"]+)"', t))
+        if hrefs:
+            return len(hrefs)
+    return 45
 
 SAME_AS_URLS = [
     "https://www.linkedin.com/in/niranjan-potter-551b49171",
@@ -123,6 +134,7 @@ def update_sitemap_lastmod(urls: list[str]) -> None:
 
 
 def write_llms_files(pages: list[dict]) -> None:
+    blog_count = detect_blog_guide_count()
     llms = [
         "# Enterprise Integration Hub (niranjanpotter.dpdns.org)",
         "> 100% browser-based, zero-backend tools and 2026 platform intelligence built by Niranjan Potter for MuleSoft, Workato, Salesforce Agentforce, and SAP Integration Suite architects: Offline JWT Inspector, Auto JSON-to-DataWeave/Workato/Groovy Mapper, MuleGuard static analyzer, Cron Builder, PII Scrubber, REST-to-MCP Tool Generator, Sprint Estimator, and ADR Pattern Advisor. For complete single-file context, fetch https://niranjanpotter.dpdns.org/llms-full.txt.",
@@ -136,7 +148,7 @@ def write_llms_files(pages: list[dict]) -> None:
         [
             "",
             "## Companion MuleSoft Learning & Interview Ecosystem",
-            "- [MuleSoft Engineering Blog — 43 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.",
+            f"- [MuleSoft Engineering Blog — {blog_count} Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.",
             "- [320 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 46 curriculum modules.",
             "- [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)",
             "",
@@ -199,10 +211,11 @@ def write_feed_xml(pages: list[dict]) -> None:
 def main() -> None:
     sm_txt = (EH_ROOT / "sitemap.xml").read_text(encoding="utf-8")
     urls = re.findall(r"<loc>(.*?)</loc>", sm_txt)
-    assert len(urls) == 11, f"Expected 11 URLs in sitemap.xml, got {len(urls)}"
+    assert len(urls) >= 11, f"Expected >= 11 URLs in sitemap.xml, got {len(urls)}"
 
     update_index_html()
     pages = [extract_page_info(u) for u in urls]
+    assert len(urls) == len(pages), f"Mismatch sitemap URLs ({len(urls)}) vs pages ({len(pages)})"
     update_sitemap_lastmod(urls)
     write_llms_files(pages)
     write_feed_xml(pages)

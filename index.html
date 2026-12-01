@@ -24,6 +24,85 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css?v=8">
   <script src="assets/app.js?v=7" defer></script>
+  <style id="home-pro-polish">
+    :root { --ease-pro: cubic-bezier(0.23, 1, 0.32, 1); }
+    .site-header { backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .header-inner { gap: 16px !important; }
+    .brand { flex: 0 0 auto !important; overflow: visible !important; }
+    .brand-sub { display: none !important; }
+    .brand-title { font-size: 0.96rem !important; letter-spacing: -0.02em; }
+    .brand-mark { width: 34px !important; height: 34px !important; border-radius: 10px !important; font-size: 0.86rem !important; }
+    .header-nav { gap: 4px !important; }
+    .header-nav .nav-link { font-size: 0.84rem !important; padding: 6px 9px !important; white-space: nowrap; }
+    .header-ctas .cta-sticky-secondary { display: none !important; }
+    .header-ctas .cta-sticky-primary { padding: 0 14px !important; font-size: 0.83rem !important; min-height: 36px !important; }
+    .hero {
+      padding: 40px 0 28px !important;
+      background:
+        radial-gradient(640px 300px at 16% -20px, rgba(34, 197, 94, 0.14), transparent 70%),
+        radial-gradient(520px 260px at 85% 20%, rgba(56, 189, 248, 0.08), transparent 68%) !important;
+    }
+    .hero-badge { margin-bottom: 14px !important; font-size: 0.78rem !important; padding: 5px 12px !important; }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.25vw, 2.85rem) !important;
+      line-height: 1.1 !important;
+      letter-spacing: -0.035em !important;
+      text-wrap: balance;
+      max-width: 24ch !important;
+      margin-bottom: 12px !important;
+    }
+    .hero-lead { font-size: 1.08rem !important; margin-bottom: 6px !important; }
+    .hero-subline { font-size: 0.94rem !important; margin-bottom: 18px !important; opacity: 0.78; }
+    .hero-actions { gap: 10px !important; margin-bottom: 14px !important; align-items: center; }
+    .hero-actions .btn {
+      transition: transform 180ms var(--ease-pro), box-shadow 180ms var(--ease-pro), border-color 180ms var(--ease-pro);
+    }
+    .hero-actions .btn:active { transform: scale(0.98); }
+    .hero-ecosystem-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+    .hero-ecosystem-strip a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 180ms var(--ease-pro), background-color 180ms var(--ease-pro), transform 180ms var(--ease-pro);
+    }
+    .hero-ecosystem-strip a:hover {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+      transform: translateY(-1px);
+    }
+    .quick-tool-cards a {
+      transition: transform 180ms var(--ease-pro), border-color 180ms var(--ease-pro), box-shadow 180ms var(--ease-pro);
+    }
+    .quick-tool-cards a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6);
+    }
+    .trust-badges-row { margin-top: 14px !important; }
+    @media (max-width: 768px) {
+      .header-inner { min-height: 56px !important; padding: 8px 0 !important; flex-wrap: nowrap !important; }
+      .header-ctas { display: none !important; }
+      .brand-title { font-size: 0.9rem !important; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+      .hero { padding: 20px 0 20px !important; }
+      .hero h1 { font-size: 1.62rem !important; line-height: 1.14 !important; }
+      .hero-lead { font-size: 0.96rem !important; }
+      .hero-subline { font-size: 0.86rem !important; margin-bottom: 14px !important; }
+      .hero-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+      .hero-actions .btn { width: 100%; justify-content: center; text-align: center; padding: 10px 8px !important; font-size: 0.82rem !important; white-space: nowrap; }
+      .hero-ecosystem-strip { font-size: 0.78rem; gap: 6px; margin-bottom: 14px; }
+    }
+  </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Enterprise Integration Hub", "url": "https://niranjanpotter.dpdns.org/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://www.linkedin.com/in/niranjan-potter-551b49171", "sameAs": ["https://www.linkedin.com/in/niranjan-potter-551b49171", "https://github.com/niranjanpotter", "https://dev.to/niranjan_potter", "https://mulesoft.niranjanpotter.dpdns.org/", "https://niranjanpotter.github.io/", "https://niranjanprofile.vercel.app/"]}, "description": "100% client-side integration architect tools: Auto JSON-to-JSON Mapper (DataWeave 2.0 + Workato Formula + SAP CPI Groovy), JWT Inspector, 2026 Cross-Platform Radar, Pattern Advisor, and Sprint Estimator."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I automatically generate DataWeave 2.0, Workato formulas, and SAP CPI Groovy from a Source JSON and Target JSON?", "acceptedAnswer": {"@type": "Answer", "text": "Paste your Source JSON and Target JSON into the Auto JSON Mapper on Enterprise Integration Hub. It matches fields semantically in your browser (including nested paths, arrays, full-name concatenation, and line totals) and generates null-safe MuleSoft DataWeave 2.0 (.dwl), Workato Ruby Formula Pills, and SAP Cloud Integration (CPI) Groovy scripts with zero data uploaded."}}, {"@type": "Question", "name": "Should I pick MuleSoft, Workato, Salesforce Agentforce, or SAP Integration Suite in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single best platform — only the right one for your use case. MuleSoft wins on deep, complex hybrid control (Agent Fabric, Omni Gateway, CloudHub 2.0). Workato wins when business teams need fast delivery with Verified User Access (VUA). Salesforce Agentforce wins when your teams live inside Salesforce. SAP Integration Suite wins for SAP-to-SAP Clean Core on BTP."}}, {"@type": "Question", "name": "Does the JWT Inspector store or send my token anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Never. It runs 100% in your browser. Nothing leaves your laptop and nothing gets stored."}}]}]}</script>
 </head>
 <body>
@@ -181,15 +260,18 @@
         <p class="hero-lead">No signup. No spam. Just paste, check, and go back to shipping.</p>
         <p class="hero-subline">I share one integration lesson daily on LinkedIn, and I put everything I learn here.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#dev-utilities">Try The Tools - It's Free</a>
-          <a class="btn" href="#platform-radar">🛰️ Cross-Platform Radar</a>
-          <a class="btn" href="#pattern-advisor">⚡ Pattern Advisor &amp; ADR</a>
-          <a class="btn" href="https://niranjanpotter.github.io/" target="_blank" rel="noopener noreferrer">📘 MuleSoft 320 Q&amp;A Hub ↗</a>
-          <a class="btn" href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener noreferrer">📝 45 MuleSoft Setup Guides ↗</a>
+          <a class="btn btn-primary" href="#dev-utilities">Try Tools — Free</a>
+          <a class="btn" href="#platform-radar">🛰️ 2026 Radar</a>
+        </div>
+        <div class="hero-ecosystem-strip" aria-label="Companion Integration Resources">
+          <span>Also free:</span>
+          <a href="#pattern-advisor">⚡ Pattern Advisor &amp; ADR</a>
+          <a href="https://niranjanpotter.github.io/" target="_blank" rel="noopener noreferrer">📘 MuleSoft 320 Q&amp;A Hub ↗</a>
+          <a href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener noreferrer">📝 45 MuleSoft Setup Guides ↗</a>
         </div>
 
         <!-- 3-Card Quick Tool Launcher -->
-        <div role="region" aria-label="Most Popular Tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px 0;text-align:left;">
+        <div class="quick-tool-cards" role="region" aria-label="Most Popular Tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px 0;text-align:left;">
           <a href="#dev-utilities" onclick="jumpToJwtTool()" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.06);text-decoration:none;color:inherit;display:block;">
             <strong style="display:block;font-size:0.92rem;margin-bottom:3px;">🔐 Decode a JWT (Offline)</strong>
             <span style="font-size:0.82rem;opacity:0.8;">Check expiry, claims &amp; alg:none without uploading tokens →</span>

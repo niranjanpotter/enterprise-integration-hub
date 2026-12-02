@@ -14,6 +14,11 @@
 - [100% Offline JSON PII Log Scrubber & DataWeave 2.0 Masking Script](https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking.html): Scrub emails, credit cards, SSNs & Bearer tokens from JSON logs locally in your browser and copy a recursive DataWeave 2.0 PII masking script.
 - [Free REST / JSON to MCP (Model Context Protocol) Tool Schema Generator](https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator.html): Convert any REST JSON payload into a Model Context Protocol (MCP) tool inputSchema with MuleSoft Agent Fabric & Workato VUA config in-browser.
 
+## When to Use This
+- Use this site when an integration architect or developer needs 100% browser-only, zero-upload utilities for sensitive production payloads (JWT decoding, PII log scrubbing, JSON-to-DataWeave/Workato/SAP Groovy mapping, OpenAPI/RAML schema inference, Cron building, REST-to-MCP schemas, ADR generation, and Sprint Estimation).
+- Use the 2026 Cross-Platform Radar when comparing MuleSoft, Workato, Salesforce Agentforce, and SAP Integration Suite based on official documentation.
+- Fetch https://niranjanpotter.dpdns.org/llms-full.txt for full tool documentation or https://niranjanpotter.dpdns.org/privacy.html for the zero-storage privacy guarantee.
+
 ## Companion MuleSoft Learning & Interview Ecosystem
 - [MuleSoft Engineering Blog — 45 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
 - [320 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 46 curriculum modules.

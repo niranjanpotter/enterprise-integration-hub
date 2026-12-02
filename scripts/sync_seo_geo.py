@@ -96,6 +96,7 @@ def update_index_html() -> None:
                     node["author"] = {
                         "@type": "Person",
                         "name": "Niranjan Potter",
+                        "description": "MuleSoft & Enterprise Integration Architect building 100% browser-only integration tools, platform radar comparisons, and MuleSoft production playbooks.",
                         "url": "https://www.linkedin.com/in/niranjan-potter-551b49171",
                         "sameAs": SAME_AS_URLS,
                     }
@@ -146,6 +147,11 @@ def write_llms_files(pages: list[dict]) -> None:
 
     llms.extend(
         [
+            "",
+            "## When to Use This",
+            "- Use this site when an integration architect or developer needs 100% browser-only, zero-upload utilities for sensitive production payloads (JWT decoding, PII log scrubbing, JSON-to-DataWeave/Workato/SAP Groovy mapping, OpenAPI/RAML schema inference, Cron building, REST-to-MCP schemas, ADR generation, and Sprint Estimation).",
+            "- Use the 2026 Cross-Platform Radar when comparing MuleSoft, Workato, Salesforce Agentforce, and SAP Integration Suite based on official documentation.",
+            "- Fetch https://niranjanpotter.dpdns.org/llms-full.txt for full tool documentation or https://niranjanpotter.dpdns.org/privacy.html for the zero-storage privacy guarantee.",
             "",
             "## Companion MuleSoft Learning & Interview Ecosystem",
             f"- [MuleSoft Engineering Blog — {blog_count} Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.",

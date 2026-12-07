@@ -17,7 +17,7 @@ Summary: 100% browser-based Integration Architect tools: Offline JWT Inspector, 
 
 ---
 ## 2. Auto JSON-to-JSON Mapper → DataWeave 2.0, Workato Formula & SAP CPI Groovy Generator
-URL: https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper.html
+URL: https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper
 Summary: 100% offline JSON-to-JSON semantic mapper: auto-match fields to generate null-safe MuleSoft DataWeave 2.0, Workato formulas & SAP CPI Groovy.
 - Q: How do I automatically generate a DataWeave 2.0 script from a Source JSON and Target JSON?
   A: Paste your Source JSON payload and expected Target JSON shape into the Auto JSON Mapper on Enterprise Integration Hub. It runs 100% in your browser, matches differently named fields semantically (e.g., order_id to SalesOrderID, first_name + last_name to CustomerFullName, qty * unit_price to LineTotal), and writes a null-safe DataWeave 2.0 (.dwl) script.
@@ -26,35 +26,35 @@ Summary: 100% offline JSON-to-JSON semantic mapper: auto-match fields to generat
 
 ---
 ## 3. Integration Delivery & Sprint Estimator for Architects & Managers
-URL: https://niranjanpotter.dpdns.org/integration-delivery-sprint-estimator.html
+URL: https://niranjanpotter.dpdns.org/integration-delivery-sprint-estimator
 Summary: Estimate integration delivery sprints accurately: factor in connected systems, ERP complexity, mTLS/PCI security & a 35% QA load-testing buffer.
 - Q: Does this estimate include unit testing and load testing?
   A: Yes. It automatically adds a 35% QA & NFR buffer covering 85%+ unit/MUnit test coverage, load testing, and DLQ replay drills.
 
 ---
 ## 4. Integration Pattern Advisor & Free Markdown ADR Generator
-URL: https://niranjanpotter.dpdns.org/integration-pattern-advisor-adr-generator.html
+URL: https://niranjanpotter.dpdns.org/integration-pattern-advisor-adr-generator
 Summary: Pick workload constraints, avoid costly integration mistakes & copy a ready-to-use Markdown Architecture Decision Record for Confluence or GitHub.
 - Q: What do I get when I click Copy Markdown ADR?
   A: You get a formatted Architecture Decision Record with context, target SLA, flow steps, delivery plan, mistakes avoided, and a 3-column MuleSoft / AWS / Enterprise comparison table.
 
 ---
 ## 5. Free Offline JSON to OpenAPI 3.0 & RAML 1.0 Schema Generator
-URL: https://niranjanpotter.dpdns.org/json-to-openapi-raml-schema-generator.html
+URL: https://niranjanpotter.dpdns.org/json-to-openapi-raml-schema-generator
 Summary: Paste any JSON payload and generate clean OpenAPI 3.0 schemas or RAML 1.0 DataTypes offline in your browser with zero server storage.
 - Q: Should I generate OpenAPI 3.0 or RAML 1.0?
   A: Use OpenAPI 3.0 if you're connecting to Salesforce External Services, MCP Bridges, or AWS/SAP gateways. Use RAML 1.0 if your team maintains an existing MuleSoft APIkit repo. This tool generates both.
 
 ---
 ## 6. Mule 4 & 6-Field Quartz Cron Expression Builder
-URL: https://niranjanpotter.dpdns.org/mule4-quartz-cron-expression-builder.html
+URL: https://niranjanpotter.dpdns.org/mule4-quartz-cron-expression-builder
 Summary: Translate 5-field Linux and 6-field Quartz/Mule 4 cron expressions into plain English and copy-ready Mule 4 Scheduler XML in one click.
 - Q: Why does Mule 4 reject standard 5-field cron expressions?
   A: Because Mule 4 uses the Quartz engine, which requires 6 fields (starting with Seconds) and a '?' wildcard on Day-of-Month or Day-of-Week.
 
 ---
 ## 7. MuleGuard v1.1.0 — Free Offline MuleSoft Code Review & Security Suite
-URL: https://niranjanpotter.dpdns.org/muleguard.html
+URL: https://niranjanpotter.dpdns.org/muleguard
 Summary: Complete first-time launch guide for MuleGuard (v1.1.0) by Niranjan Potter. 100% free & offline MuleSoft Mule 4 static analysis, security guardrails, DataWeave hover intelligence, shortcuts, snippets & Maven CI/CD quality gates.
 - Q: Does MuleGuard upload any code, XML, or secrets to external servers?
   A: No, never. MuleGuard is 100% offline, zero-telemetry, and air-gapped enterprise safe. Both the VS Code extension and Maven plugin run pure local static analysis.
@@ -67,7 +67,7 @@ Summary: Complete first-time launch guide for MuleGuard (v1.1.0) by Niranjan Pot
 
 ---
 ## 8. MuleSoft vs Workato vs Salesforce vs SAP (2026 Honest Comparison)
-URL: https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026.html
+URL: https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026
 Summary: Honest 2026 comparison of MuleSoft, Workato, Salesforce & SAP Integration Suite based on official docs—architecture, pricing & when to choose each.
 - Q: What is Workato Verified User Access (VUA) for MCP?
   A: VUA makes sure every AI agent tool call runs under the logged-in user's own OAuth 2.0 account instead of a god-mode token, so your Salesforce and ERP permissions stay intact.
@@ -76,21 +76,21 @@ Summary: Honest 2026 comparison of MuleSoft, Workato, Salesforce & SAP Integrati
 
 ---
 ## 9. JWT Inspector - 100% Client-Side Offline Token Decoder
-URL: https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor.html
+URL: https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor
 Summary: 100% browser-only JWT decoder and security auditor. Inspect headers, claims & expiry safely without sending production tokens to any server.
 - Q: Does my JWT token ever leave my laptop?
   A: No. Everything runs locally in your browser's JavaScript engine with zero network calls.
 
 ---
 ## 10. 100% Offline JSON PII Log Scrubber & DataWeave 2.0 Masking Script
-URL: https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking.html
+URL: https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking
 Summary: Scrub emails, credit cards, SSNs & Bearer tokens from JSON logs locally in your browser and copy a recursive DataWeave 2.0 PII masking script.
 - Q: How do you mask nested PII fields in MuleSoft DataWeave 2.0?
   A: Use a recursive function with pattern matching (`case is Object -> val mapObject ...` and `case is Array -> val map ...`) checking each key against your sensitive keys list.
 
 ---
 ## 11. Free REST / JSON to MCP (Model Context Protocol) Tool Schema Generator
-URL: https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator.html
+URL: https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator
 Summary: Convert any REST JSON payload into a Model Context Protocol (MCP) tool inputSchema with MuleSoft Agent Fabric & Workato VUA config in-browser.
 - Q: What is an MCP inputSchema?
   A: In Model Context Protocol (MCP), inputSchema is a JSON Schema object that tells the LLM what parameters a tool accepts, their data types, and which fields are required.

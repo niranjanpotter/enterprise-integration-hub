@@ -1518,17 +1518,17 @@
       if (el) el.addEventListener('change', window.updateDeliveryEstimator);
       if (el && el.tagName === 'INPUT') el.addEventListener('input', window.updateDeliveryEstimator);
     });
-    renderAdvisor();
-    window.selectBlueprint('sf-sap', document.querySelector('#bp-tabs .seg-btn'));
-    window.updateDeliveryEstimator();
-    renderScorecard();
-    window.loadSampleJwt();
-    window.runJsonMapper();
-    window.explainCron();
-    window.generateSpec('oas');
-    window.generateMcpTool();
-    window.scrubPiiPayload();
-    window.selectRadarPillar('agentic', document.querySelector('#radar-tabs .seg-btn'));
+    if (document.getElementById('adv-mode')) renderAdvisor();
+    if (document.querySelector('#bp-tabs .seg-btn')) window.selectBlueprint('sf-sap', document.querySelector('#bp-tabs .seg-btn'));
+    if (document.getElementById('del-systems')) window.updateDeliveryEstimator();
+    if (document.getElementById('score-checks')) renderScorecard();
+    if (document.getElementById('jwt-input')) window.loadSampleJwt();
+    if (document.getElementById('map-source')) window.runJsonMapper();
+    if (document.getElementById('cron-input')) window.explainCron();
+    if (document.getElementById('spec-input')) window.generateSpec('oas');
+    if (document.getElementById('mcp-input')) window.generateMcpTool();
+    if (document.getElementById('pii-input')) window.scrubPiiPayload();
+    if (document.querySelector('#radar-tabs .seg-btn')) window.selectRadarPillar('agentic', document.querySelector('#radar-tabs .seg-btn'));
     var vOut = document.getElementById('verify-output');
     var vSt = document.getElementById('verify-status');
     if (vOut && vSt) {

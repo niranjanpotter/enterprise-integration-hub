@@ -53,17 +53,17 @@ Summary: Translate 5-field Linux and 6-field Quartz/Mule 4 cron expressions into
   A: Because Mule 4 uses the Quartz engine, which requires 6 fields (starting with Seconds) and a '?' wildcard on Day-of-Month or Day-of-Week.
 
 ---
-## 7. MuleGuard v1.1.0 — Free Offline MuleSoft Code Review & Security Suite
+## 7. MuleGuard v1.1.1 — Free Offline MuleSoft Code Review, RAML 1.0 & Security Suite
 URL: https://niranjanpotter.dpdns.org/muleguard
-Summary: Complete first-time launch guide for MuleGuard (v1.1.0) by Niranjan Potter. 100% free & offline MuleSoft Mule 4 static analysis, security guardrails, DataWeave hover intelligence, shortcuts, snippets & Maven CI/CD quality gates.
+Summary: Complete setup & usage guide for MuleGuard v1.1.1 by Niranjan Potter. Free offline-by-default Mule 4 linting (37 rules incl. RAML 1.0), 13 chord shortcuts, 27 commands, 30 snippets, read-only MCP server & Maven plugin 1.1.1.
 - Q: Does MuleGuard upload any code, XML, or secrets to external servers?
-  A: No, never. MuleGuard is 100% offline, zero-telemetry, and air-gapped enterprise safe. Both the VS Code extension and Maven plugin run pure local static analysis.
+  A: Deterministic linting, 37-rule scanning, flow diagrams, RAML 1.0 analysis, and Maven reports run 100% offline with zero telemetry. Optional AI features (muleguard.ai.enabled) are strictly off by default, use VS Code SecretStorage, redact credentials, and show a redacted payload preview before sending.
 - Q: How is MuleGuard different from SonarQube?
-  A: MuleGuard is purpose-built for Mule 4 XML, APIkit routing, DataWeave 2.0 streaming contracts, MUnit test resolution, and connector threading behavior across 27+ rules and a 91-criteria 7-step audit.
+  A: MuleGuard is purpose-built for Mule 4 XML, APIkit media-type routing, RAML 1.0 contracts (RAML-001..010), DataWeave 2.0 streaming/null-safety, offline .m2 dependency resolution, MUnit transitive coverage, and connector threading across 37 rules and an honest 7-step audit.
 - Q: Can I use MuleGuard in Anypoint Studio 7.x without VS Code?
-  A: Yes. Add io.github.niranjanpotter:muleguard-maven-plugin:1.1.0 inside <build><plugins> in pom.xml (no <dependencies> entry needed) and run mvn muleguard:check in Anypoint Studio's built-in Terminal.
-- Q: How do I adopt MuleGuard on a legacy MuleSoft repository without blocking builds?
-  A: Run MuleGuard: Create Diagnostic Baseline to generate .muleguard-baseline.json using line hashes. Existing findings stay suppressed while all new violations are surfaced immediately.
+  A: Yes. Add io.github.niranjanpotter:muleguard-maven-plugin:1.1.1 inside <build><plugins> in pom.xml (no <dependencies> entry needed) and run mvn muleguard:check in Anypoint Studio's built-in Terminal.
+- Q: Why did MuleGuard shortcuts change from Ctrl+Shift+M/G/V to Ctrl+Alt+M, <key>?
+  A: Legacy Ctrl+Shift+M, Ctrl+Shift+G, and Ctrl+Shift+V conflicted with VS Code's built-in Problems, Source Control, and Markdown Preview shortcuts. MuleGuard v1.1.1 standardizes all 13 bindings under non-conflicting Ctrl+Alt+M chords (Cmd+Alt+M on macOS).
 
 ---
 ## 8. MuleSoft vs Workato vs Salesforce vs SAP (2026 Honest Comparison)

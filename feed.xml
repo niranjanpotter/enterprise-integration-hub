@@ -50,11 +50,11 @@
       <description>Translate 5-field Linux and 6-field Quartz/Mule 4 cron expressions into plain English and copy-ready Mule 4 Scheduler XML in one click.</description>
     </item>
     <item>
-      <title>MuleGuard v1.1.0 — Free Offline MuleSoft Code Review &amp; Security Suite</title>
+      <title>MuleGuard v1.1.1 — Free Offline MuleSoft Code Review, RAML 1.0 &amp; Security Suite</title>
       <link>https://niranjanpotter.dpdns.org/muleguard</link>
       <guid isPermaLink="true">https://niranjanpotter.dpdns.org/muleguard</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Complete first-time launch guide for MuleGuard (v1.1.0) by Niranjan Potter. 100% free &amp; offline MuleSoft Mule 4 static analysis, security guardrails, DataWeave hover intelligence, shortcuts, snippets &amp; Maven CI/CD quality gates.</description>
+      <description>Complete setup &amp; usage guide for MuleGuard v1.1.1 by Niranjan Potter. Free offline-by-default Mule 4 linting (37 rules incl. RAML 1.0), 13 chord shortcuts, 27 commands, 30 snippets, read-only MCP server &amp; Maven plugin 1.1.1.</description>
     </item>
     <item>
       <title>MuleSoft vs Workato vs Salesforce vs SAP (2026 Honest Comparison)</title>

@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MuleGuard v1.1.0 — MuleSoft Code Review, Security &amp; DataWeave Guide | Enterprise Integration Hub</title>
-  <meta name="description" content="Complete first-time launch guide for MuleGuard (v1.1.0) by Niranjan Potter. 100% free &amp; offline MuleSoft Mule 4 static analysis, security guardrails, DataWeave hover intelligence, shortcuts, snippets &amp; Maven CI/CD quality gates.">
+  <title>MuleGuard v1.1.1: MuleSoft Code Review, Security &amp; Shortcuts</title>
+  <meta name="description" content="Complete setup &amp; usage guide for MuleGuard v1.1.1 by Niranjan Potter. Free offline-by-default Mule 4 linting (37 rules incl. RAML 1.0), 13 chord shortcuts, 27 commands, 30 snippets, read-only MCP server &amp; Maven plugin 1.1.1.">
   <link rel="canonical" href="https://niranjanpotter.dpdns.org/muleguard">
-  <meta property="og:title" content="MuleGuard v1.1.0 — Free Offline MuleSoft Code Review &amp; Security Suite">
+  <meta property="og:title" content="MuleGuard v1.1.1 — Free Offline MuleSoft Code Review, RAML 1.0 &amp; Security Suite">
   <meta property="og:description" content="Catch hardcoded secrets, thread exhaustion, O(N²) DataWeave loops, and missing error handlers before CloudHub deployment. Built for VS Code, Anypoint Code Builder &amp; Anypoint Studio (Maven).">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://niranjanpotter.dpdns.org/muleguard">
   <meta property="og:image" content="https://niranjanpotter.dpdns.org/assets/og-card.png?v=20261203">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MuleGuard v1.1.0 — MuleSoft Code Review, Security &amp; DataWeave Intelligence">
-  <meta name="twitter:description" content="100% free, 100% offline Mule 4 linter, 58+ connector &amp; DataWeave hovers, Flow Visualizer, 30 snippets &amp; Maven Central plugin. By Niranjan Potter.">
+  <meta name="twitter:title" content="MuleGuard v1.1.1 — MuleSoft Code Review, RAML 1.0 &amp; DataWeave Intelligence">
+  <meta name="twitter:description" content="37 deterministic rules (MG, BP, S, RAML-001..010), 13 Ctrl+Alt+M shortcuts, 27 commands, 30 snippets, 58+ hovers, Read-Only MCP Server &amp; Maven Central plugin 1.1.1.">
   <meta name="twitter:image" content="https://niranjanpotter.dpdns.org/assets/og-card.png?v=20261203">
   <link rel="icon" type="image/png" href="assets/muleguard-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -654,6 +654,18 @@
         scroll-margin-top: 84px;
       }
     }
+    .header-inner { gap: 12px !important; min-height: 62px !important; }
+    .brand { flex: 0 0 auto !important; overflow: visible !important; }
+    .brand-sub { display: none !important; }
+    .brand-title { font-size: 0.95rem !important; }
+    .brand-mark { width: 34px !important; height: 34px !important; border-radius: 10px !important; font-size: 0.84rem !important; }
+    .header-nav { gap: 2px !important; }
+    .header-nav .nav-link { font-size: 0.83rem !important; padding: 6px 9px !important; min-height: 36px !important; }
+    .header-ctas .cta-sticky-primary,
+    .header-ctas .cta-sticky-secondary { min-height: 36px !important; padding: 0 12px !important; font-size: 0.8rem !important; border-radius: 10px !important; }
+    .header-right { gap: 6px !important; }
+    .dots-menu-btn { min-height: 36px !important; padding: 0 11px !important; border-radius: 10px !important; font-size: 0.83rem !important; }
+    .icon-btn { min-width: 36px !important; min-height: 36px !important; border-radius: 10px !important; }
   </style>
   <script type="application/ld+json">
   {
@@ -662,10 +674,10 @@
       {
         "@type": "SoftwareApplication",
         "name": "MuleGuard -- MuleSoft Code Review",
-        "softwareVersion": "1.1.0",
+        "softwareVersion": "1.1.1",
         "operatingSystem": "Cross-Platform (Windows, macOS, Linux)",
         "applicationCategory": "DeveloperApplication",
-        "description": "100% free, 100% offline MuleSoft Mule 4 static code analysis, security guardrails, 58+ connector & DataWeave hover intelligence, Flow Visualizer, 30 productivity snippets, and automated Maven CI/CD quality gates.",
+        "description": "Free offline-by-default MuleSoft Mule 4 static code analysis (37 rules including RAML 1.0), 58+ connector & DataWeave hovers, 13 Ctrl+Alt+M chord shortcuts, 27 commands, 30 snippets, Review My Changes Git diff, Offline HTML Flow Guides, Read-Only MCP Server, Opt-In AI Review, and Maven plugin 1.1.1.",
         "url": "https://niranjanpotter.dpdns.org/muleguard",
         "author": {
           "@type": "Person",
@@ -680,11 +692,11 @@
       },
       {
         "@type": "TechArticle",
-        "headline": "MuleGuard v1.1.0: Complete MuleSoft Code Review, Shortcuts & Architecture Quality Guide",
-        "description": "First-time public launch guide for installing and using MuleGuard in VS Code, Anypoint Code Builder, and Anypoint Studio 7.x via Maven Central.",
+        "headline": "MuleGuard v1.1.1: Complete MuleSoft Code Review, RAML 1.0, MCP Server & Shortcuts Guide",
+        "description": "End-to-end guide for installing and using MuleGuard v1.1.1 in VS Code, Anypoint Code Builder, Anypoint Studio 7.x (Maven 1.1.1), and read-only MCP workflows.",
         "url": "https://niranjanpotter.dpdns.org/muleguard",
         "datePublished": "2026-11-26",
-        "dateModified": "2026-11-30"
+        "dateModified": "2026-12-09"
       },
       {
         "@type": "FAQPage",
@@ -694,7 +706,7 @@
             "name": "Does MuleGuard upload any code, XML, or secrets to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, never. MuleGuard is 100% offline, zero-telemetry, and air-gapped enterprise safe. Both the VS Code extension and Maven plugin run pure local static analysis."
+              "text": "Deterministic linting, 37-rule scanning, flow diagrams, RAML 1.0 analysis, and Maven reports run 100% offline with zero telemetry. Optional AI features (muleguard.ai.enabled) are strictly off by default, use VS Code SecretStorage, redact credentials, and show a redacted payload preview before sending."
             }
           },
           {
@@ -702,7 +714,7 @@
             "name": "How is MuleGuard different from SonarQube?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MuleGuard is purpose-built for Mule 4 XML, APIkit routing, DataWeave 2.0 streaming contracts, MUnit test resolution, and connector threading behavior across 27+ rules and a 91-criteria 7-step audit."
+              "text": "MuleGuard is purpose-built for Mule 4 XML, APIkit media-type routing, RAML 1.0 contracts (RAML-001..010), DataWeave 2.0 streaming/null-safety, offline .m2 dependency resolution, MUnit transitive coverage, and connector threading across 37 rules and an honest 7-step audit."
             }
           },
           {
@@ -710,15 +722,15 @@
             "name": "Can I use MuleGuard in Anypoint Studio 7.x without VS Code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Add io.github.niranjanpotter:muleguard-maven-plugin:1.1.0 inside <build><plugins> in pom.xml (no <dependencies> entry needed) and run mvn muleguard:check in Anypoint Studio's built-in Terminal."
+              "text": "Yes. Add io.github.niranjanpotter:muleguard-maven-plugin:1.1.1 inside <build><plugins> in pom.xml (no <dependencies> entry needed) and run mvn muleguard:check in Anypoint Studio's built-in Terminal."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I adopt MuleGuard on a legacy MuleSoft repository without blocking builds?",
+            "name": "Why did MuleGuard shortcuts change from Ctrl+Shift+M/G/V to Ctrl+Alt+M, <key>?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run MuleGuard: Create Diagnostic Baseline to generate .muleguard-baseline.json using line hashes. Existing findings stay suppressed while all new violations are surfaced immediately."
+              "text": "Legacy Ctrl+Shift+M, Ctrl+Shift+G, and Ctrl+Shift+V conflicted with VS Code's built-in Problems, Source Control, and Markdown Preview shortcuts. MuleGuard v1.1.1 standardizes all 13 bindings under non-conflicting Ctrl+Alt+M chords (Cmd+Alt+M on macOS)."
             }
           }
         ]
@@ -743,14 +755,14 @@
       <nav class="header-nav" aria-label="Primary Navigation">
         <a class="nav-link" href="/#platform-radar">Radar</a>
         <a class="nav-link" href="/#dev-utilities">JWT &amp; Tools</a>
-        <a class="nav-link" href="/#pattern-advisor">Pattern Advisor</a>
+        <a class="nav-link" href="/#pattern-advisor">Advisor</a>
         <a class="nav-link" href="/#blueprints">Blueprints</a>
         <a class="nav-link" href="/muleguard" style="color:var(--mg-sky); font-weight:700;">🛡️ MuleGuard</a>
       </nav>
 
       <div class="header-ctas">
-        <a class="cta-sticky-primary" href="https://marketplace.visualstudio.com/items?itemName=niranjanpotter.muleguard" target="_blank" rel="noopener noreferrer">Install on VS Code</a>
-        <a class="cta-sticky-secondary" href="https://central.sonatype.com/artifact/io.github.niranjanpotter/muleguard-maven-plugin" target="_blank" rel="noopener noreferrer">Maven Central</a>
+        <a class="cta-sticky-primary" href="https://marketplace.visualstudio.com/items?itemName=niranjanpotter.muleguard" target="_blank" rel="noopener noreferrer">VS Code Install</a>
+        <a class="cta-sticky-secondary" href="https://central.sonatype.com/artifact/io.github.niranjanpotter/muleguard-maven-plugin" target="_blank" rel="noopener noreferrer">Maven 1.1.1</a>
       </div>
 
       <div class="header-right">
@@ -764,7 +776,7 @@
         <a class="icon-btn hide-xs" href="https://niranjanprofile.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio Website" title="Portfolio Website">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </a>
-        <button type="button" class="icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle Dark/Light Theme">☀️</button>
+        <button type="button" class="icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle Dark/Light Theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
         <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -844,7 +856,7 @@
             <span class="dots-tool-sub">Interactive Mule 4, DataWeave 2.0 &amp; CloudHub 2.0 scenario simulator</span>
           </a>
           <a class="dots-tool-item" href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener noreferrer">
-            <span class="dots-tool-title">📝 16. 47 MuleSoft Production Guides ↗</span>
+            <span class="dots-tool-title">📝 16. 48 MuleSoft Production Guides ↗</span>
             <span class="dots-tool-sub">End-to-end setup labs: Mule 4.13, DW 2.13 JWT, Vibes, ACB &amp; Agent Fabric</span>
           </a>
           <a class="dots-tool-item" href="https://niranjanprofile.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -865,7 +877,7 @@
         <a href="#setup" onclick="toggleMobileNav(false)">🚀 Quick Start</a>
         <a href="#features" onclick="toggleMobileNav(false)">✨ All Features</a>
         <a href="#shortcuts" onclick="toggleMobileNav(false)">⌨️ Shortcuts &amp; Snippets</a>
-        <a href="#rules" onclick="toggleMobileNav(false)">📋 27-Rule Catalog</a>
+        <a href="#rules" onclick="toggleMobileNav(false)">📋 37-Rule Catalog</a>
         <a href="#roles" onclick="toggleMobileNav(false)">👥 By Role</a>
         <a href="#feedback" onclick="toggleMobileNav(false)">💬 Share Feedback</a>
         <a href="/">← Hub Home</a>
@@ -882,7 +894,7 @@
         <div class="hero-shield">
           <img src="assets/muleguard-icon.png" alt="MuleGuard Shield Icon" class="hero-shield-img" width="80" height="80">
           <div>
-            <div class="badge-pill">🛡️ v1.1.0 Public Launch • Free, Open Source &amp; 100% Offline</div>
+            <div class="badge-pill">🛡️ v1.1.1 Release • Free, Open Source &amp; Offline By Default</div>
             <h1 class="mg-hero-title">
               MuleGuard -- MuleSoft Code Review, Security Guardrails &amp; DataWeave Intelligence
             </h1>
@@ -893,10 +905,10 @@
         </div>
 
         <p style="color:var(--text); font-size:1.05rem; max-width:920px; line-height:1.65; margin:0 0 12px;">
-          <strong>What is MuleGuard?</strong> Built for teams seeing MuleGuard for the first time: it is a <strong>100% free, 100% offline, open-source</strong> code review, security guardrail, and DataWeave 2.0 intelligence suite tailored exclusively for <strong>MuleSoft Mule 4</strong>. Instead of waiting for manual pull-request comments or runtime CloudHub failures, MuleGuard flags hardcoded credentials, unguarded DataWeave navigation, missing error handlers, broken <code>&lt;flow-ref&gt;</code> targets, N+1 loops, and deprecated TLS protocols right inside your editor and Maven builds.
+          <strong>What is MuleGuard?</strong> It is a <strong>100% free, open-source, offline-by-default</strong> code review, RAML 1.0 contract guardrail, Git change-impact analyzer, and DataWeave 2.0 intelligence suite tailored exclusively for <strong>MuleSoft Mule 4</strong>. Instead of waiting for manual PR comments or runtime CloudHub failures, MuleGuard catches hardcoded credentials, RAML breaking changes, unguarded DataWeave navigation, missing error handlers, broken <code>&lt;flow-ref&gt;</code> targets across local <code>.m2</code> JARs, N+1 loops, and deprecated TLS protocols right inside your editor, Maven builds, and read-only MCP workflows.
         </p>
         <p style="color:var(--text-muted); font-size:0.95rem; max-width:920px; line-height:1.6; margin:0 0 20px;">
-          <strong>Zero Telemetry • Air-Gapped Enterprise Safe:</strong> No source XML, DataWeave script, YAML property, or credential ever leaves your workstation or CI runner. Everything runs locally in-memory.
+          <strong>Zero Telemetry • Air-Gapped Safe:</strong> All 37 deterministic rules, offline HTML flow diagrams, RAML 1.0 checks, and Maven reports execute locally. Optional AI assistance is strictly opt-in (<code>muleguard.ai.enabled: false</code> by default) using VS Code <code>SecretStorage</code> and automatic credential redaction.
         </p>
 
         <div class="hero-actions" style="margin-bottom:18px;">
@@ -904,20 +916,22 @@
             ⚡ Install on VS Code &amp; ACB
           </a>
           <a class="btn" href="https://central.sonatype.com/artifact/io.github.niranjanpotter/muleguard-maven-plugin" target="_blank" rel="noopener noreferrer">
-            📦 View on Maven Central
+            📦 Maven Central (1.1.1)
+          </a>
+          <a class="btn" href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-muleguard-code-review-security-maven-guide" target="_blank" rel="noopener noreferrer">
+            📘 End-to-End Playbook ↗
           </a>
           <a class="btn" href="https://github.com/niranjanpotter/MuleGuard" target="_blank" rel="noopener noreferrer">
-            ⭐ Star &amp; Feedback on GitHub
+            ⭐ GitHub Repo
           </a>
-          <a class="btn" href="/">← Back to Integration Hub</a>
         </div>
 
         <div class="mg-stats-strip" role="list" aria-label="MuleGuard Capabilities Summary">
-          <div class="mg-stat-pill" role="listitem">🔒 <span><strong>100% Free &amp; Offline</strong> (Zero Telemetry)</span></div>
-          <div class="mg-stat-pill" role="listitem">🛡️ <span><strong>27 Rules</strong> + 91-Criteria 7-Step Audit</span></div>
+          <div class="mg-stat-pill" role="listitem">🔒 <span><strong>Offline By Default</strong> (Zero Telemetry)</span></div>
+          <div class="mg-stat-pill" role="listitem">🛡️ <span><strong>37 Rules</strong> (Core, BP, Security, RAML)</span></div>
           <div class="mg-stat-pill" role="listitem">💡 <span><strong>58+ Connector &amp; DW Hovers</strong></span></div>
-          <div class="mg-stat-pill" role="listitem">⌨️ <span><strong>14 Commands + 30 Snippets</strong></span></div>
-          <div class="mg-stat-pill" role="listitem">🧩 <span><strong>VS Code, ACB &amp; Anypoint Studio</strong></span></div>
+          <div class="mg-stat-pill" role="listitem">⌨️ <span><strong>13 Chords · 27 Commands · 30 Snippets</strong></span></div>
+          <div class="mg-stat-pill" role="listitem">🔌 <span><strong>MCP Server + Git Diff + Maven 1.1.1</strong></span></div>
         </div>
       </section>
 
@@ -926,10 +940,10 @@
         <div class="quick-toc">
           <span class="quick-toc-label">Jump to:</span>
           <a class="toc-pill" href="#setup">🚀 Quick Start</a>
-          <a class="toc-pill" href="#features">✨ All Features</a>
-          <a class="toc-pill" href="#shortcuts">⌨️ Shortcuts &amp; Snippets</a>
-          <a class="toc-pill" href="#rules">📋 27-Rule Catalog</a>
-          <a class="toc-pill" href="#roles">👥 How It Helps You</a>
+          <a class="toc-pill" href="#features">✨ All 12 Features</a>
+          <a class="toc-pill" href="#shortcuts">⌨️ 13 Chords &amp; 27 Commands</a>
+          <a class="toc-pill" href="#rules">📋 37-Rule Catalog</a>
+          <a class="toc-pill" href="#roles">👥 By Role</a>
           <a class="toc-pill" href="#faq">❓ FAQ</a>
           <a class="toc-pill" href="#feedback">📣 Feedback</a>
         </div>
@@ -954,9 +968,9 @@
               <ul style="padding-left:18px; line-height:1.65; font-size:0.88rem; color:var(--text); margin:0 0 16px;">
                 <li><strong>Real-Time Red/Yellow Squiggles</strong> with 1-click Quick Fixes (<kbd>Ctrl+.</kbd>) and safe Fix All diff previews.</li>
                 <li><strong>Architect-Grade DataWeave &amp; Connector Hover</strong> with O(N&sup2;) loop warnings and streaming guidance.</li>
-                <li><strong>Interactive Flow Visualizer</strong> (<kbd>Ctrl+Shift+V</kbd>) with clickable XML inspector nodes.</li>
-                <li><strong>Smart Mule Project Explorer</strong> grouping Flows, Environment DWL files, Test Fixtures, MUnits &amp; YAML configs.</li>
-                <li><strong>7-Step Code Review Audit</strong> (<kbd>Ctrl+Shift+M</kbd>), Flow Docs (<code>docs/flows.md</code>) &amp; Health Badge generator.</li>
+                <li><strong>Interactive Flow Visualizer &amp; Offline HTML Guides</strong> (<kbd>Ctrl+Alt+M, V</kbd> and <kbd>Ctrl+Alt+M, G</kbd>) with recursive branching &amp; Privacy Redacted mode.</li>
+                <li><strong>RAML 1.0 Contract &amp; Git Change Review</strong> (<kbd>Ctrl+Alt+M, L</kbd> and <kbd>Ctrl+Alt+M, C</kbd>) with breaking-diff checks &amp; APIkit route alignment.</li>
+                <li><strong>7-Step Code Review Audit</strong> (<kbd>Ctrl+Alt+M, R</kbd>), Flow Docs (<code>docs/flows.md</code>), Read-Only MCP Server &amp; Opt-In AI Assist.</li>
               </ul>
             </div>
             <div>
@@ -973,7 +987,7 @@
               </p>
               <ul style="padding-left:18px; line-height:1.65; font-size:0.88rem; color:var(--text); margin:0 0 16px;">
                 <li><strong>Native to Anypoint Studio:</strong> Run <code>mvn muleguard:check</code> in Studio's built-in Terminal (or set up a 1-click External Tool) — zero <code>&lt;dependencies&gt;</code> needed.</li>
-                <li><strong>Full v1.1.0 Rule Parity:</strong> Workspace-wide <code>flow-ref</code>, APIkit &amp; MUnit intelligence, <code>.muleguard.json</code> &amp; baseline support.</li>
+                <li><strong>Full v1.1.1 Rule Parity:</strong> Application-isolated indexing, APIkit media-type routes, <code>externalSymbols</code>, RAML/MUnit intelligence, <code>.muleguard.json</code> &amp; baseline support.</li>
                 <li><strong>Automated Quality Gates:</strong> Enforce <code>&lt;failOnError&gt;true&lt;/failOnError&gt;</code> and <code>&lt;minScore&gt;80&lt;/minScore&gt;</code> in pull requests.</li>
                 <li><strong>Rich Build Artifacts:</strong> Generates <code>muleguard-report.html</code>, <code>.json</code>, <code>.sarif</code> (SARIF 2.1.0) &amp; <code>muleguard-score.svg</code>.</li>
               </ul>
@@ -984,11 +998,12 @@
           </div>
         </div>
 
-        <!-- 3 INTERACTIVE SETUP TABS -->
+        <!-- 4 INTERACTIVE SETUP TABS -->
         <div class="tab-nav" role="tablist" aria-label="Setup Guides">
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="switchGuideTab(this, 'tab-vscode')">VS Code &amp; Anypoint Code Builder</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchGuideTab(this, 'tab-studio')">Anypoint Studio 7.x (Maven)</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchGuideTab(this, 'tab-cicd')">CI/CD Quality Gates (GitHub &amp; Azure)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchGuideTab(this, 'tab-cicd')">CI/CD Gates (GitHub &amp; Azure)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchGuideTab(this, 'tab-mcp-ai')">Read-Only MCP &amp; Opt-In AI</button>
         </div>
 
         <!-- TAB 1 (DEFAULT): VS CODE & ACB -->
@@ -1000,10 +1015,10 @@
           <ol class="step-list">
             <li>Open VS Code or Anypoint Code Builder and press <kbd>Ctrl+Shift+X</kbd> (<kbd>Cmd+Shift+X</kbd> on macOS) to open the <strong>Extensions</strong> view.</li>
             <li>Search for <strong><code>MuleGuard</code></strong> or <strong><code>MuleSoft Code Review</code></strong> (Publisher: <code>niranjanpotter</code>) and click <strong>Install</strong>.</li>
-            <li>Open any Mule 4 project folder containing <code>src/main/mule</code> and <code>src/main/resources</code>.</li>
+            <li>Open any Mule 4 project folder containing <code>src/main/mule</code> and <code>src/main/resources</code> — or even a standalone <strong>RAML 1.0 API workspace</strong>.</li>
             <li>Click the <strong>MuleGuard Shield icon</strong> in the left Activity Bar to open the <strong>Mule Project Explorer</strong> (Flows, Environment-Grouped DWL, Test Fixtures, MUnits &amp; YAML configs).</li>
-            <li>Check the bottom-left <strong>Status Bar</strong> — it shows live color-coded severity counts like <code>🛡️ MuleGuard: 0E / 2W / 1I</code>. Click it anytime (or press <kbd>Ctrl+Shift+G</kbd>) to scan the whole workspace.</li>
-            <li>Press <kbd>Ctrl+Shift+M</kbd> to generate your first <strong>7-Step Code Review Audit</strong>, or press <kbd>Ctrl+.</kbd> on any underlined issue for a 1-click Quick Fix.</li>
+            <li>Check the bottom-left <strong>Status Bar</strong> — it shows live color-coded counts like <code>🛡️ MuleGuard: 0E / 2W / 1I</code>. Click it anytime or press <kbd>Ctrl+Alt+M, S</kbd> to scan the workspace.</li>
+            <li>Use <kbd>Ctrl+Alt+M, C</kbd> to run <strong>Review My Changes</strong> (Git diff + impact), <kbd>Ctrl+Alt+M, R</kbd> for the <strong>7-Step Audit</strong>, <kbd>Ctrl+Alt+M, L</kbd> for <strong>RAML 1.0 Review</strong>, <kbd>Ctrl+Alt+M, G</kbd> for an <strong>Offline HTML Flow Guide</strong>, or <kbd>Ctrl+.</kbd> for 1-click Quick Fixes.</li>
           </ol>
 
           <p style="color:var(--text-muted); margin:0 0 6px; font-size:0.9rem;">Prefer installing via terminal CLI?</p>
@@ -1035,7 +1050,7 @@
             <pre><code id="studio-pom-snippet">&lt;plugin&gt;
     &lt;groupId&gt;io.github.niranjanpotter&lt;/groupId&gt;
     &lt;artifactId&gt;muleguard-maven-plugin&lt;/artifactId&gt;
-    &lt;version&gt;1.1.0&lt;/version&gt;
+    &lt;version&gt;1.1.1&lt;/version&gt;
     &lt;executions&gt;
         &lt;execution&gt;
             &lt;phase&gt;test&lt;/phase&gt;
@@ -1058,7 +1073,7 @@
           </p>
           <ul class="step-list">
             <li><strong>Method A — Built-In Studio Terminal (Fastest):</strong> Right-click your project in <strong>Package Explorer</strong> ➔ <strong>Show In</strong> ➔ <strong>Terminal</strong> <em>(or <strong>Window ➔ Show View ➔ Other... ➔ Terminal</strong>)</em> and run: <code>mvn muleguard:check</code></li>
-            <li><strong>Method B — Zero-Config One-Off Scan (No <code>pom.xml</code> Edit):</strong> Run <code>mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.0:check</code> inside Studio's Terminal.</li>
+            <li><strong>Method B — Zero-Config One-Off Scan (No <code>pom.xml</code> Edit):</strong> Run <code>mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.1:check</code> inside Studio's Terminal.</li>
             <li><strong>Method C — Permanent 1-Click Toolbar Button:</strong> Open <strong>Run ➔ External Tools ➔ External Tools Configurations... ➔ Program</strong>, set <strong>Location</strong> to your <code>mvn.cmd</code> / <code>mvn</code>, <strong>Working Directory</strong> to <code>${project_loc}</code>, and <strong>Arguments</strong> to <code>muleguard:check</code> ➔ <strong>Apply</strong> ➔ <strong>Run</strong>.</li>
             <li><strong>Method D — Automatic on MUnit Runs:</strong> Because <code>&lt;phase&gt;test&lt;/phase&gt;</code> is bound above, <strong>Run As ➔ MUnit</strong> triggers MuleGuard automatically during the test phase.</li>
           </ul>
@@ -1073,7 +1088,7 @@
           </p>
 
           <div class="terminal-mockup">
-[INFO] --- muleguard-maven-plugin:1.1.0:check (default-cli) @ orders-sys-api ---<br>
+[INFO] --- muleguard-maven-plugin:1.1.1:check (default-cli) @ orders-sys-api ---<br>
 [INFO] Scanning MuleSoft workspace: src/main/mule, src/main/resources, src/test/munit<br>
 [INFO] Loaded .muleguard.json (secretProviders: secure::, aws-secrets::, aws-s3::)<br>
 [INFO] ------------------------------------------------------------------------<br>
@@ -1120,7 +1135,7 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
       - name: Run MuleGuard Static Analysis
-        run: mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.0:check -Dmuleguard.failOnError=true -Dmuleguard.minScore=80
+        run: mvn io.github.niranjanpotter:muleguard-maven-plugin:1.1.1:check -Dmuleguard.failOnError=true -Dmuleguard.minScore=80
       - name: Upload SARIF to GitHub Security Tab
         if: always()
         uses: github/codeql-action/upload-sarif@v3
@@ -1139,7 +1154,7 @@ jobs:
     displayName: 'MuleGuard Code Review Quality Gate'
     inputs:
       mavenPomFile: 'pom.xml'
-      goals: 'io.github.niranjanpotter:muleguard-maven-plugin:1.1.0:check'
+      goals: 'io.github.niranjanpotter:muleguard-maven-plugin:1.1.1:check'
       options: '-Dmuleguard.failOnError=true -Dmuleguard.minScore=80'
     continueOnError: false
 
@@ -1150,25 +1165,71 @@ jobs:
       ArtifactName: 'MuleGuard-Audit-Report'</code></pre>
           </div>
         </div>
+
+        <!-- TAB 4: READ-ONLY MCP SERVER & OPT-IN AI -->
+        <div class="tab-pane" id="tab-mcp-ai" role="tabpanel">
+          <h3 style="margin-top:0;">Read-Only MCP Server (<code>out/mcpServer.js</code>) &amp; Opt-In AI Review</h3>
+          <p style="color:var(--text-muted); font-size:0.94rem;">
+            Expose deterministic MuleGuard workspace intelligence to MCP-compatible coding assistants over pure Node stdio JSON-RPC 2.0 — locked to canonical workspace roots (blocking symlinks and Windows junctions outside allowed roots) with automatic secret redaction.
+          </p>
+
+          <h4>1. Start the Read-Only MCP Server (7 Workspace-Scoped Tools)</h4>
+          <div class="code-container">
+            <div class="code-toolbar">
+              <span>Terminal / MCP Client Config</span>
+              <button type="button" class="copy-btn" onclick="copyCode(this, 'mcp-cmd-snippet')">Copy Command</button>
+            </div>
+            <pre><code id="mcp-cmd-snippet">node out/mcpServer.js /path/to/mule-workspace</code></pre>
+          </div>
+          <ul class="step-list">
+            <li><code>list_projects</code> — Read-only discovery of Mule application roots inside workspace boundaries.</li>
+            <li><code>list_flows</code> — Lists flows, sub-flows, and global error handlers inside an allowed Mule project root.</li>
+            <li><code>resolve_symbol</code> — Resolves a Mule <code>flow</code> or <code>error-handler</code> reference with 6-state provenance (<code>local</code>, <code>dependency</code>, <code>declared-external</code>, <code>unknown</code>, <code>missing</code>, <code>ambiguous</code>).</li>
+            <li><code>analyze_file</code> — Runs deterministic MuleGuard rules on a single Mule XML or DataWeave file and returns redacted findings.</li>
+            <li><code>get_finding_evidence</code> — Returns rule metadata plus a secret-redacted source excerpt for a specific line.</li>
+            <li><code>compare_environment_keys</code> — Compares nested dotted key paths across two YAML/YML configs (never exposes secret values).</li>
+            <li><code>get_change_impact</code> — Runs deterministic Git change-impact analysis (<code>working-tree</code>, <code>staged</code>, <code>branch</code>, or <code>no-git</code>).</li>
+          </ul>
+
+          <h4>2. Configure Opt-In AI Review &amp; DataWeave Explanations (Off by Default)</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            AI features remain completely disabled (<code>muleguard.ai.enabled: false</code>) until you opt in. API keys are stored encrypted in VS Code <code>SecretStorage</code> (never in <code>settings.json</code>). Every prompt automatically redacts credentials, enforces a redacted preview dialog before sending, and wraps code in anti-prompt-injection delimiters.
+          </p>
+          <div class="code-container">
+            <div class="code-toolbar">
+              <span>VS Code settings.json (Opt-In AI + Local Ollama Example)</span>
+              <button type="button" class="copy-btn" onclick="copyCode(this, 'ai-settings-snippet')">Copy JSON</button>
+            </div>
+            <pre><code id="ai-settings-snippet">{
+  "muleguard.ai.enabled": true,
+  "muleguard.ai.provider": "ollama",
+  "muleguard.ai.endpointUrl": "http://localhost:11434/api/chat",
+  "muleguard.ai.model": "qwen2.5-coder:14b"
+}</code></pre>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+            Run <strong>MuleGuard AI: Configure Provider &amp; SecretStorage Key</strong> from <kbd>Ctrl+Shift+P</kbd> for OpenAI-compatible or custom HTTPS endpoints, then use <kbd>Ctrl+Alt+M, W</kbd> (Review Selection), <kbd>Ctrl+Alt+M, E</kbd> (Explain Block), <kbd>Ctrl+Alt+M, A</kbd> (Explain Transformation), <kbd>Ctrl+Alt+M, X</kbd> (Explain Finding), or <kbd>Ctrl+Alt+M, F</kbd> (Propose Fix with diff confirmation).
+          </p>
+        </div>
       </section>
 
       <!-- 3. COMPLETE FEATURE DEEP-DIVE -->
       <section class="section-card mg-sec" id="features">
-        <div class="section-kicker">Feature Deep-Dive • v1.1.0 Architecture</div>
-        <h2>Every MuleGuard Capability Explained</h2>
+        <div class="section-kicker">Feature Deep-Dive • v1.1.1 Architecture</div>
+        <h2>Every MuleGuard Capability Explained (12 Modules)</h2>
         <p style="color:var(--text-muted); margin:0 0 18px; max-width:860px;">
-          Every feature below is built specifically for real-world Mule 4 System, Process, and Experience APIs — designed to explain <em>what</em> happens, <em>how</em> you use it, and <em>why</em> it saves hours in code reviews and production troubleshooting.
+          Every feature below is built specifically for real-world Mule 4 System, Process, and Experience APIs — covering IDE static analysis, RAML 1.0 contract governance, Git change-impact review, offline flow guides, Maven 1.1.1 quality gates, read-only MCP tooling, and opt-in AI explanations.
         </p>
 
         <div class="feature-grid">
           <!-- Feature 1 -->
           <article class="feature-card">
-            <div class="feature-num">01 • Cross-File Intelligence</div>
-            <h3>Workspace Index &amp; Zero-Noise Linting</h3>
+            <div class="feature-num">01 • Application-Isolated Intelligence</div>
+            <h3>Workspace Index &amp; Offline <code>.m2</code> JAR Resolution</h3>
             <ul class="feature-meta">
-              <li><strong>What it does:</strong> Indexes flows, sub-flows, global error handlers, APIkit configs, and MUnit suites across all workspace folders.</li>
-              <li><strong>How to use it:</strong> Works automatically as you open any project; click the Status Bar (or press <kbd>Ctrl+Shift+G</kbd>) to force a full rescan.</li>
-              <li><strong>Why it matters:</strong> Eliminates false positives on cross-file <code>&lt;flow-ref&gt;</code>, global <code>&lt;error-handler ref&gt;</code>, APIkit routes, transitive MUnit coverage, and excludes <code>.tooling-project</code> caches.</li>
+              <li><strong>What it does:</strong> Isolates multi-app symbol tables per Mule root, resolves shared library <code>&lt;import file="..."/&gt;</code> targets inside local <code>~/.m2</code> JARs safely (25 MB / 2000-entry / 2 MB bounds), and tracks 6-state symbol provenance.</li>
+              <li><strong>How to use it:</strong> Works automatically when opening single or multi-app workspaces; press <kbd>Ctrl+Alt+M, S</kbd> anytime to rescan.</li>
+              <li><strong>Why it matters:</strong> Eliminates false positives on cross-file <code>&lt;flow-ref&gt;</code>, <code>&lt;error-handler ref&gt;</code>, APIkit media-type routes, <code>&lt;try&gt;</code> scopes, and <code>&lt;munit-tools:mock-when&gt;</code> tests.</li>
             </ul>
           </article>
 
@@ -1225,34 +1286,34 @@ jobs:
 
           <!-- Feature 4 -->
           <article class="feature-card">
-            <div class="feature-num">04 • Visual Canvas</div>
-            <h3>Interactive Flow Visualizer (<kbd>Ctrl+Shift+V</kbd>)</h3>
+            <div class="feature-num">04 • Visual Canvas &amp; HTML Guides</div>
+            <h3>Flow Visualizer (<kbd>Ctrl+Alt+M, V</kbd>) &amp; Offline HTML Guides (<kbd>Ctrl+Alt+M, G</kbd>)</h3>
             <ul class="feature-meta">
-              <li><strong>What it does:</strong> Renders an interactive diagram of the active Mule 4 XML file directly inside VS Code or Anypoint Code Builder.</li>
-              <li><strong>How to use it:</strong> Open any Mule XML flow file and press <kbd>Ctrl+Shift+V</kbd> (<kbd>Cmd+Shift+V</kbd> on macOS). Click any node on the canvas.</li>
-              <li><strong>Why it matters:</strong> Jumps straight to the exact XML line and inspects connector attributes — ideal for onboarding or reviewing complex orchestrations in VS Code.</li>
+              <li><strong>What it does:</strong> Renders an interactive inline SVG diagram with recursive balanced <code>&lt;choice&gt;</code> / <code>&lt;scatter-gather&gt;</code> branches inside VS Code — plus 10-section self-contained offline HTML guides (zoom/pan, Light/Dark/High-Contrast themes, <code>private</code> vs <code>sharing-redacted</code> mode).</li>
+              <li><strong>How to use it:</strong> Open any Mule XML file and press <kbd>Ctrl+Alt+M, V</kbd> for the IDE canvas or <kbd>Ctrl+Alt+M, G</kbd> to export the standalone HTML guide.</li>
+              <li><strong>Why it matters:</strong> Jumps straight to exact XML lines and shares sanitized architecture diagrams with zero external network calls (strict CSP <code>default-src 'none'</code>).</li>
             </ul>
           </article>
 
           <!-- Feature 5 -->
           <article class="feature-card">
             <div class="feature-num">05 • Automated Remediation</div>
-            <h3>1-Click Quick Fixes &amp; Fix All Diff Preview</h3>
+            <h3>1-Click Quick Fixes &amp; Safe Fix All Diff Preview</h3>
             <ul class="feature-meta">
-              <li><strong>What it does:</strong> Offers instant remediations and rule suppressions right from the Problems panel or red/yellow squiggles.</li>
+              <li><strong>What it does:</strong> Derives unique connector-scoped secret keys (<code>${secure::...}</code>), preserves existing <code>![...]</code> encrypted values, validates YAML structure before edits, and excludes heuristic <code>MG006</code>/<code>MG008</code> rewrites from blind batch Fix All.</li>
               <li><strong>How to use it:</strong> Put cursor on a finding and press <kbd>Ctrl+.</kbd>, or run <strong>MuleGuard: Fix All Auto-Fixable Issues</strong> via <kbd>Ctrl+Shift+P</kbd>.</li>
-              <li><strong>Why it matters:</strong> Fix All opens VS Code's side-by-side <code>vscode.diff</code> preview first so you inspect every change safely before saving.</li>
+              <li><strong>Why it matters:</strong> Opens a side-by-side <code>vscode.diff</code> preview with version-mismatch abort so every fix is reviewed before saving.</li>
             </ul>
           </article>
 
           <!-- Feature 6 -->
           <article class="feature-card">
-            <div class="feature-num">06 • Governance &amp; Scoring</div>
-            <h3>7-Step Audit (91 Criteria) &amp; Exec Dashboard</h3>
+            <div class="feature-num">06 • Honest Governance &amp; Scoring</div>
+            <h3>7-Step Audit (<kbd>Ctrl+Alt+M, R</kbd>) &amp; Exec Dashboard</h3>
             <ul class="feature-meta">
-              <li><strong>What it does:</strong> Runs a structured 91-criteria enterprise review (<code>code-review-report.md</code>), computes cyclomatic flow complexity, and opens an Executive Architecture &amp; Delivery Dashboard.</li>
-              <li><strong>How to use it:</strong> Press <kbd>Ctrl+Shift+M</kbd> for the 7-Step Audit, or run <strong>Open Executive Architecture &amp; Delivery Review Dashboard</strong>.</li>
-              <li><strong>Why it matters:</strong> Gives Architects and Tech Leads an instant readiness scorecard before production sign-off.</li>
+              <li><strong>What it does:</strong> Evaluates the enterprise review checklist (<code>code-review-report.md</code>), marks unimplemented or missing-evidence checks honestly as <code>NOT_EVALUATED</code> / <code>NOT_APPLICABLE</code>, and renders a gray <code>insufficient</code> badge when 0 checks ran.</li>
+              <li><strong>How to use it:</strong> Press <kbd>Ctrl+Alt+M, R</kbd> for the 7-Step Audit, or run <strong>Open Executive Architecture &amp; Delivery Review Dashboard</strong>.</li>
+              <li><strong>Why it matters:</strong> Never inflates readiness scores and renders HTML-escaped, strict-CSP dashboards for Architects and Delivery Leads.</li>
             </ul>
           </article>
 
@@ -1300,11 +1361,44 @@ jobs:
           <!-- Feature 9 -->
           <article class="feature-card">
             <div class="feature-num">09 • Enterprise Rollout</div>
-            <h3>Team Config (<code>.muleguard.json</code>) &amp; Baseline</h3>
+            <h3>Team Config (<code>.muleguard.json</code>), <code>externalSymbols</code> &amp; Baseline</h3>
             <ul class="feature-meta">
-              <li><strong>What it does:</strong> Shares custom rule severities, excluded paths, and <code>secretProviders</code> across VS Code &amp; Maven; suppresses pre-existing findings in legacy repos via <code>.muleguard-baseline.json</code>.</li>
+              <li><strong>What it does:</strong> Shares custom rule severities, excludes, <code>secretProviders</code>, and <code>externalSymbols</code> contracts across VS Code &amp; Maven; suppresses legacy findings via <code>.muleguard-baseline.json</code>.</li>
               <li><strong>How to use it:</strong> Run <strong>Create Diagnostic Baseline</strong> once on legacy repos, or use inline comments like <code>&lt;!-- muleguard-disable BP-01 --&gt;</code>.</li>
-              <li><strong>Why it matters:</strong> Teams adopt strict quality gates on Day 1 without getting buried under legacy noise.</li>
+              <li><strong>Why it matters:</strong> Teams adopt strict quality gates on Day 1 without legacy noise or false positives on shared organizational libraries.</li>
+            </ul>
+          </article>
+
+          <!-- Feature 10 -->
+          <article class="feature-card">
+            <div class="feature-num">10 • Contract Governance</div>
+            <h3>RAML 1.0 Contract Review (<kbd>Ctrl+Alt+M, L</kbd>)</h3>
+            <ul class="feature-meta">
+              <li><strong>What it does:</strong> Parses RAML 1.0 specs via a YAML 1.2 AST parser with <code>!include</code>, <code>uses:</code> libraries, and <code>exchange_modules/</code> support across rules <code>RAML-001</code> to <code>RAML-010</code>.</li>
+              <li><strong>How to use it:</strong> Open a standalone RAML folder or APIkit project and press <kbd>Ctrl+Alt+M, L</kbd> (or right-click a <code>.raml</code> file).</li>
+              <li><strong>Why it matters:</strong> Catches request/response breaking API changes (<code>RAML-008</code>/<code>009</code>), anonymous endpoints (<code>RAML-006</code>), and missing APIkit route flows (<code>RAML-010</code>).</li>
+            </ul>
+          </article>
+
+          <!-- Feature 11 -->
+          <article class="feature-card">
+            <div class="feature-num">11 • Git Change Intelligence</div>
+            <h3>Review My Changes (<kbd>Ctrl+Alt+M, C</kbd>) &amp; Impact Graph (<kbd>Ctrl+Alt+M, I</kbd>)</h3>
+            <ul class="feature-meta">
+              <li><strong>What it does:</strong> Compares Working Tree, Staged Index, Branch Merge-Base, or Non-Git snapshots, classifying findings as <code>new</code>, <code>pre-existing</code>, <code>resolved</code>, or <code>not-comparable</code> alongside <code>pom.xml</code> deltas.</li>
+              <li><strong>How to use it:</strong> Press <kbd>Ctrl+Alt+M, C</kbd> before committing or <kbd>Ctrl+Alt+M, I</kbd> to trace impacted entry-point flows &amp; MUnit gaps.</li>
+              <li><strong>Why it matters:</strong> Focuses PR reviews strictly on what your branch changed, with rename-resilient fingerprinting and SARIF 2.1.0 export.</li>
+            </ul>
+          </article>
+
+          <!-- Feature 12 -->
+          <article class="feature-card">
+            <div class="feature-num">12 • Opt-In AI &amp; Agent Protocol</div>
+            <h3>Opt-In AI Explanations &amp; Read-Only MCP Server</h3>
+            <ul class="feature-meta">
+              <li><strong>What it does:</strong> Adds opt-in DataWeave/XML/Finding explanations (<kbd>Ctrl+Alt+M, W/E/A/X/F</kbd>) via <code>SecretStorage</code> + credential redaction, plus pure Node stdio MCP Server (<code>out/mcpServer.js</code>) exposing 7 read-only tools.</li>
+              <li><strong>How to use it:</strong> Keep <code>muleguard.ai.enabled: false</code> offline, or opt in for OpenAI/Ollama + run <code>node out/mcpServer.js &lt;workspace&gt;</code>.</li>
+              <li><strong>Why it matters:</strong> Enables safe AI-assisted reviews and coding agents without risking secret leaks or workspace escapes.</li>
             </ul>
           </article>
         </div>
@@ -1312,7 +1406,7 @@ jobs:
         <!-- .muleguard.json Shared Config -->
         <h3 style="margin:22px 0 8px;">Shared Team Governance File (<code>.muleguard.json</code>)</h3>
         <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 10px;">
-          Drop <code>.muleguard.json</code> at your repository root to customize rule severities, exclude folders, recognize custom vault prefixes (like <code>aws-secrets::</code>), and configure logging/null-safety thresholds. Both the VS Code extension and Maven Plugin read it automatically:
+          Drop <code>.muleguard.json</code> at your repository root to customize rule severities, exclude folders, recognize custom vault prefixes, and declare <code>externalSymbols</code> from shared platform libraries. Both the VS Code extension and Maven Plugin read it automatically:
         </p>
         <div class="code-container">
           <div class="code-toolbar">
@@ -1323,23 +1417,30 @@ jobs:
   "rules": {
     "MG006": { "severity": "info", "minDepth": 3, "maxPerFile": 20 },
     "BP-01": "off",
-    "MG003": { "acceptedFlows": ["mule-logging-utilFlow", "*-logger", "*logging*"] }
+    "MG003": { "acceptedFlows": ["common-logging-flow", "*-logger"] }
   },
   "exclude": ["**/src/test/**", "**/.tooling-project/**"],
-  "secretProviders": ["secure::", "aws-secrets::", "aws-s3::"]
+  "secretProviders": ["secure::", "aws-secrets::", "aws-s3::"],
+  "externalSymbols": [
+    {
+      "kind": "error-handler",
+      "name": "org-global-error-handler",
+      "source": "shared-platform-lib"
+    }
+  ]
 }</code></pre>
         </div>
       </section>
 
       <!-- 4. KEYBOARD SHORTCUTS, COMMANDS & SNIPPETS -->
       <section class="section-card mg-sec" id="shortcuts">
-        <div class="section-kicker">Speed &amp; Productivity Cheat Sheet</div>
-        <h2>Keyboard Shortcuts, All 14 Commands &amp; 30 Built-In Snippets</h2>
+        <div class="section-kicker">Speed &amp; Productivity Cheat Sheet • v1.1.1</div>
+        <h2>All 13 Chord Shortcuts, 27 Commands &amp; 30 Snippets</h2>
         <p style="color:var(--text-muted); margin:0 0 18px;">
-          Keep this section handy — master these 6 shortcuts, 14 Command Palette actions, and 30 <code>mg-</code> snippets to audit and scaffold Mule 4 apps in seconds.
+          MuleGuard standardizes on non-conflicting chord shortcuts (<kbd>Ctrl+Alt+M</kbd> on Windows/Linux, <kbd>Cmd+Alt+M</kbd> on macOS — press <kbd>Ctrl+Alt+M</kbd>, release, then press the second key). Legacy <code>Ctrl+Shift+M/G/V</code> shortcuts conflicted with VS Code's Problems/SCM/Markdown panels and moved to <kbd>Ctrl+Alt+M, R</kbd>, <kbd>Ctrl+Alt+M, S</kbd>, and <kbd>Ctrl+Alt+M, V</kbd>.
         </p>
 
-        <h3 style="margin:0 0 10px;">1. Keyboard Shortcuts</h3>
+        <h3 style="margin:0 0 10px;">1. All 13 MuleGuard Chord Shortcuts + IDE Bindings</h3>
         <div class="table-wrap" style="margin-bottom:24px;">
           <table class="rule-table">
             <thead>
@@ -1352,46 +1453,106 @@ jobs:
             </thead>
             <tbody>
               <tr>
-                <td><kbd>Ctrl+Shift+M</kbd></td>
-                <td><kbd>Cmd+Shift+M</kbd></td>
-                <td><strong>Run 7-Step Code Review Audit</strong></td>
-                <td>Generates full <code>code-review-report.md</code> across 91 architecture criteria.</td>
+                <td><kbd>Ctrl+Alt+M, C</kbd></td>
+                <td><kbd>Cmd+Alt+M, C</kbd></td>
+                <td><strong>Review My Changes (Git Diff &amp; Impact)</strong></td>
+                <td>Compares Working Tree, Staged, Branch Merge-Base, or Non-Git buffer changes.</td>
               </tr>
               <tr>
-                <td><kbd>Ctrl+Shift+G</kbd></td>
-                <td><kbd>Cmd+Shift+G</kbd></td>
+                <td><kbd>Ctrl+Alt+M, S</kbd></td>
+                <td><kbd>Cmd+Alt+M, S</kbd></td>
                 <td><strong>Scan Workspace</strong></td>
-                <td>Runs full cross-file diagnostic scan across XML, DWL, and MUnit suites.</td>
+                <td>Runs full application-isolated diagnostic scan across XML, DWL, and MUnit suites.</td>
               </tr>
               <tr>
-                <td><kbd>Ctrl+Shift+V</kbd></td>
-                <td><kbd>Cmd+Shift+V</kbd></td>
+                <td><kbd>Ctrl+Alt+M, R</kbd></td>
+                <td><kbd>Cmd+Alt+M, R</kbd></td>
+                <td><strong>Run 7-Step Code Review Audit</strong></td>
+                <td>Evaluates enterprise criteria and emits honest <code>code-review-report.md</code>.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, L</kbd></td>
+                <td><kbd>Cmd+Alt+M, L</kbd></td>
+                <td><strong>Review RAML Contract (RAML 1.0)</strong></td>
+                <td>Runs <code>RAML-001</code>–<code>RAML-010</code> YAML 1.2 AST, diff, and APIkit alignment checks.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, I</kbd></td>
+                <td><kbd>Cmd+Alt+M, I</kbd></td>
+                <td><strong>Show Change Impact Graph</strong></td>
+                <td>Maps upstream callers and entry-point flows impacted by your edits.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, G</kbd></td>
+                <td><kbd>Cmd+Alt+M, G</kbd></td>
+                <td><strong>Generate Flow Diagram &amp; Offline HTML Guide</strong></td>
+                <td>Exports 10-section self-contained offline SVG/HTML guide (<code>private</code> or redacted).</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, V</kbd></td>
+                <td><kbd>Cmd+Alt+M, V</kbd></td>
                 <td><strong>Visualize Mule Flow</strong> (XML editor)</td>
-                <td>Opens interactive flow graph; click any connector node to jump to its XML line.</td>
+                <td>Opens interactive flow graph; click any connector node to inspect its XML line.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, D</kbd></td>
+                <td><kbd>Cmd+Alt+M, D</kbd></td>
+                <td><strong>Generate Flow Documentation</strong></td>
+                <td>Writes <code>docs/flows.md</code> with Mermaid diagrams &amp; APIkit routing tables.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, W</kbd></td>
+                <td><kbd>Cmd+Alt+M, W</kbd></td>
+                <td><strong>AI: Review Selection</strong> (Opt-In)</td>
+                <td>Reviews selected XML/DWL block with credential redaction (requires opt-in).</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, E</kbd></td>
+                <td><kbd>Cmd+Alt+M, E</kbd></td>
+                <td><strong>AI: Explain DataWeave / XML Block at Cursor</strong></td>
+                <td>Plain-English explanation of the XML processor or DWL block at cursor.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, A</kbd></td>
+                <td><kbd>Cmd+Alt+M, A</kbd></td>
+                <td><strong>AI: Explain DataWeave Transformation</strong></td>
+                <td>Full transformation logic, streaming, and null-safety breakdown.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, X</kbd></td>
+                <td><kbd>Cmd+Alt+M, X</kbd></td>
+                <td><strong>AI: Explain Diagnostic Finding</strong></td>
+                <td>Explains active diagnostic rule, impact, and remediation guidance.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl+Alt+M, F</kbd></td>
+                <td><kbd>Cmd+Alt+M, F</kbd></td>
+                <td><strong>AI: Propose Fix (Preview Only)</strong></td>
+                <td>Generates redacted fix preview with mandatory diff confirmation before edit.</td>
               </tr>
               <tr>
                 <td><kbd>Ctrl+.</kbd></td>
                 <td><kbd>Cmd+.</kbd></td>
                 <td><strong>1-Click Quick Fix / Suppress Rule</strong></td>
-                <td>Applies automated fix or inserts <code>&lt;!-- muleguard-disable ... --&gt;</code> at cursor.</td>
+                <td>Applies safe fix or inserts <code>&lt;!-- muleguard-disable ... --&gt;</code> at cursor.</td>
               </tr>
               <tr>
                 <td><kbd>Ctrl+Shift+P</kbd></td>
                 <td><kbd>Cmd+Shift+P</kbd></td>
                 <td><strong>Open Command Palette</strong></td>
-                <td>Type <code>MuleGuard</code> to launch any of the 14 commands below.</td>
+                <td>Type <code>MuleGuard</code> to launch any of the 27 commands below.</td>
               </tr>
               <tr>
                 <td><kbd>Ctrl+Shift+X</kbd></td>
                 <td><kbd>Cmd+Shift+X</kbd></td>
                 <td><strong>Open Extensions Marketplace</strong></td>
-                <td>Search <code>MuleGuard</code> or <code>MuleSoft Code Review</code> to install or update.</td>
+                <td>Search <code>MuleGuard</code> or <code>niranjanpotter.muleguard</code> to install/update.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 style="margin:0 0 10px;">2. All 14 Command Palette Commands</h3>
+        <h3 style="margin:0 0 10px;">2. All 27 Command Palette Commands</h3>
         <div class="table-wrap" style="margin-bottom:24px;">
           <table class="rule-table">
             <thead>
@@ -1402,20 +1563,33 @@ jobs:
               </tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td><code>MuleGuard: Scan Workspace</code></td><td>Scans every Mule XML, DWL, YAML, and MUnit file using the Workspace Index.</td></tr>
-              <tr><td>2</td><td><code>MuleGuard: Fix All Auto-Fixable Issues</code></td><td>Previews all safe fixes side-by-side via <code>vscode.diff</code> before applying.</td></tr>
-              <tr><td>3</td><td><code>MuleGuard: Run 7-Step Code Review Audit</code></td><td>Evaluates 91 enterprise criteria and generates <code>code-review-report.md</code>.</td></tr>
-              <tr><td>4</td><td><code>MuleGuard: Visualize Mule Flow</code></td><td>Launches interactive clickable flow topology for the open XML file.</td></tr>
-              <tr><td>5</td><td><code>MuleGuard: Compare Environment Configs (YAML Diff)</code></td><td>Detects missing keys, unencrypted secrets &amp; property drift across env YAMLs.</td></tr>
-              <tr><td>6</td><td><code>MuleGuard: Scan Workspace for Hardcoded Secrets</code></td><td>Focused security sweep across XML &amp; YAML honoring <code>secure::</code> &amp; <code>aws-secrets::</code>.</td></tr>
-              <tr><td>7</td><td><code>MuleGuard: Calculate Flow Complexity Metrics</code></td><td>Scores processor counts, nesting depth, and DataWeave complexity per flow.</td></tr>
-              <tr><td>8</td><td><code>MuleGuard: Open Executive Architecture &amp; Delivery Review Dashboard</code></td><td>Opens visual executive scorecard with risk breakdown &amp; health grade.</td></tr>
-              <tr><td>9</td><td><code>MuleGuard: Explain DataWeave File Logic</code></td><td>Generates plain-English step-by-step explanation of any <code>.dwl</code> script.</td></tr>
-              <tr><td>10</td><td><code>MuleGuard: Refresh Flow Explorer</code></td><td>Re-indexes workspace files, flows, environment DWLs, and MUnit suites.</td></tr>
-              <tr><td>11</td><td><code>MuleGuard: Create Diagnostic Baseline (.muleguard-baseline.json)</code></td><td>Records existing findings by line hash so legacy projects only flag new issues.</td></tr>
-              <tr><td>12</td><td><code>Compare Across Environments</code></td><td>Inline context button on any <code>.dwl</code> item in Mule Project Explorer to detect env drift.</td></tr>
-              <tr><td>13</td><td><code>MuleGuard: Generate Flow Documentation (docs/flows.md)</code></td><td>Exports Markdown architecture docs with Mermaid diagrams &amp; APIkit routing tables.</td></tr>
-              <tr><td>14</td><td><code>MuleGuard: Generate Health Score Badge (muleguard-score.svg)</code></td><td>Creates an embeddable SVG score badge + README snippet for your repository.</td></tr>
+              <tr><td>1</td><td><code>MuleGuard: Scan Workspace</code></td><td>Scans XML, DWL, YAML, and MUnit files with app-isolated Workspace Index.</td></tr>
+              <tr><td>2</td><td><code>MuleGuard: Fix All Auto-Fixable Issues</code></td><td>Previews safe fixes side-by-side via <code>vscode.diff</code> (excludes blind heuristic DWL rewrites).</td></tr>
+              <tr><td>3</td><td><code>MuleGuard: Run 7-Step Code Review Audit</code></td><td>Evaluates checklist criteria honestly and writes <code>code-review-report.md</code>.</td></tr>
+              <tr><td>4</td><td><code>MuleGuard: Review My Changes (Git Diff &amp; Impact)</code></td><td>Compares Git changes, callers, <code>pom.xml</code> deltas &amp; exports SARIF 2.1.0.</td></tr>
+              <tr><td>5</td><td><code>MuleGuard: Show Change Impact Graph</code></td><td>Generates upstream flow impact topology from edited flows &amp; sub-flows.</td></tr>
+              <tr><td>6</td><td><code>MuleGuard: Visualize Mule Flow</code></td><td>Launches interactive clickable flow topology for the open XML file.</td></tr>
+              <tr><td>7</td><td><code>MuleGuard: Generate Flow Diagram &amp; Offline HTML Guide</code></td><td>Creates 10-section standalone offline HTML/SVG guide (<code>private</code> / redacted mode).</td></tr>
+              <tr><td>8</td><td><code>MuleGuard: Compare Environment Configs (YAML Diff)</code></td><td>Detects missing keys, unencrypted secrets &amp; drift across env YAML/YML files.</td></tr>
+              <tr><td>9</td><td><code>MuleGuard: Scan Workspace for Hardcoded Secrets</code></td><td>Security sweep honoring <code>secure::</code>, <code>aws-secrets::</code> &amp; custom <code>secretProviders</code>.</td></tr>
+              <tr><td>10</td><td><code>MuleGuard: Calculate Flow Complexity Metrics</code></td><td>Scores processor counts, nesting depth, and DataWeave complexity per flow.</td></tr>
+              <tr><td>11</td><td><code>MuleGuard: Open Executive Architecture &amp; Delivery Review Dashboard</code></td><td>Opens strict-CSP visual executive scorecard with risk breakdown &amp; grade.</td></tr>
+              <tr><td>12</td><td><code>MuleGuard: Explain DataWeave File Logic</code></td><td>Generates plain-English step-by-step explanation of any <code>.dwl</code> script.</td></tr>
+              <tr><td>13</td><td><code>MuleGuard: Refresh Flow Explorer</code></td><td>Re-indexes workspace files, flows, local <code>.m2</code> JARs, env DWLs, and MUnit suites.</td></tr>
+              <tr><td>14</td><td><code>MuleGuard: Create Diagnostic Baseline (.muleguard-baseline.json)</code></td><td>Records existing findings by line hash so legacy projects only flag new issues.</td></tr>
+              <tr><td>15</td><td><code>Compare Across Environments</code></td><td>Inline context button on any <code>.dwl</code> item in Explorer to detect env drift (<code>BP-11</code>).</td></tr>
+              <tr><td>16</td><td><code>MuleGuard: Generate Flow Documentation (docs/flows.md)</code></td><td>Exports Markdown architecture docs with Mermaid diagrams &amp; APIkit routing tables.</td></tr>
+              <tr><td>17</td><td><code>MuleGuard: Generate Health Score Badge (muleguard-score.svg)</code></td><td>Creates embeddable SVG score badge (with honest <code>insufficient</code> guard).</td></tr>
+              <tr><td>18</td><td><code>MuleGuard: Secure Property Provider Setup Guidance</code></td><td>Guides teams through configuring <code>secure::</code>, <code>aws-secrets::</code> &amp; vault prefixes.</td></tr>
+              <tr><td>19</td><td><code>MuleGuard: Review RAML Contract</code></td><td>Runs <code>RAML-001</code>–<code>RAML-010</code> YAML 1.2 AST, semantic diff &amp; APIkit alignment checks.</td></tr>
+              <tr><td>20</td><td><code>MuleGuard AI: Configure Provider &amp; SecretStorage Key</code></td><td>Saves OpenAI-compatible/Ollama endpoint &amp; encrypts API key in VS Code SecretStorage.</td></tr>
+              <tr><td>21</td><td><code>MuleGuard AI: Review Selection (Opt-In)</code></td><td>Reviews highlighted XML/DWL snippet after explicit redacted payload preview.</td></tr>
+              <tr><td>22</td><td><code>MuleGuard AI: Explain Diagnostic Finding</code></td><td>Explains active diagnostic rule, architecture risk, and suggested fix.</td></tr>
+              <tr><td>23</td><td><code>MuleGuard AI: Explain DataWeave / XML Block at Cursor</code></td><td>Explains current XML connector or DataWeave expression at cursor.</td></tr>
+              <tr><td>24</td><td><code>MuleGuard AI: Explain DataWeave Transformation</code></td><td>Analyzes full DataWeave transform context including streaming &amp; null guards.</td></tr>
+              <tr><td>25</td><td><code>MuleGuard AI: Propose Fix (Preview Only)</code></td><td>Shows diff-previewed remediation with concurrent-edit abort protection.</td></tr>
+              <tr><td>26</td><td><code>MuleGuard AI: Suggest Missing MUnit Tests</code></td><td>Recommends MUnit test scenarios and assertions for uncovered flows.</td></tr>
+              <tr><td>27</td><td><code>MuleGuard AI: Summarize Code Review</code></td><td>Synthesizes redacted workspace audit summary for PR/release notes.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1464,24 +1638,25 @@ jobs:
         </div>
       </section>
 
-      <!-- 5. COMPLETE FILTERABLE & SEARCHABLE 27-RULE CATALOG -->
+      <!-- 5. COMPLETE FILTERABLE & SEARCHABLE 37-RULE CATALOG -->
       <section class="section-card mg-sec" id="rules">
-        <div class="section-kicker">Full Rule Parity Across VS Code &amp; Maven 1.1.0</div>
-        <h2>Complete Searchable 27-Rule Catalog</h2>
+        <div class="section-kicker">Full Rule Parity Across VS Code &amp; Maven 1.1.1</div>
+        <h2>Complete Searchable 37-Rule Catalog (Core, BP, Security &amp; RAML 1.0)</h2>
         <p style="color:var(--text-muted); margin:0 0 14px;">
           Every rule below can be tuned in <code>.muleguard.json</code> (change severity to <code>"error"</code>, <code>"warning"</code>, <code>"info"</code>, or <code>"off"</code>) or suppressed inline where justified.
         </p>
 
         <div class="rule-controls">
           <div class="filter-pills" role="group" aria-label="Filter rules by category">
-            <button type="button" class="filter-pill active" onclick="setRuleCategory(this, 'all')">All (27)</button>
+            <button type="button" class="filter-pill active" onclick="setRuleCategory(this, 'all')">All (37)</button>
             <button type="button" class="filter-pill" onclick="setRuleCategory(this, 'core')">Core (9)</button>
             <button type="button" class="filter-pill" onclick="setRuleCategory(this, 'bp')">Best Practices (11)</button>
             <button type="button" class="filter-pill" onclick="setRuleCategory(this, 'security')">Security (7)</button>
+            <button type="button" class="filter-pill" onclick="setRuleCategory(this, 'raml')">RAML 1.0 (10)</button>
           </div>
           <div class="rule-search-box">
-            <input type="search" id="rule-search-input" class="rule-search-input" oninput="filterRules()" placeholder="Search rule ID, tag, or keyword (e.g. MG006, TLS, flow-ref)...">
-            <span class="rule-count-badge" id="rule-visible-count">Showing 27 / 27</span>
+            <input type="search" id="rule-search-input" class="rule-search-input" oninput="filterRules()" placeholder="Search rule ID, tag, or keyword (e.g. MG006, RAML-008, TLS, flow-ref)...">
+            <span class="rule-count-badge" id="rule-visible-count">Showing 37 / 37</span>
           </div>
         </div>
 
@@ -1550,9 +1725,9 @@ jobs:
               <tr data-cat="core">
                 <td><code>MG007</code></td>
                 <td>Core</td>
-                <td><span class="sev-badge sev-warn">Warning</span></td>
-                <td>Remote connector calls (<code>http:request</code>, <code>db:*</code>) inside <code>&lt;foreach&gt;</code> loops (N+1 performance anti-pattern).</td>
-                <td>Use batch endpoints, bulk SQL operations, or Batch Job scope.</td>
+                <td><span class="sev-badge sev-error">Error</span></td>
+                <td>Remote connector calls (<code>&lt;db:select&gt;</code>, <code>&lt;http:request&gt;</code>) inside <code>&lt;foreach&gt;</code> loops amplifying latency &amp; thread contention.</td>
+                <td>Use batch endpoints, bulk SQL operations, or Mule Batch processing.</td>
               </tr>
               <tr data-cat="core">
                 <td><code>MG008</code></td>
@@ -1691,11 +1866,83 @@ jobs:
                 <td><code>&lt;logger level="TRACE"&gt;</code> risking sensitive payload or token exposure in CloudHub logs.</td>
                 <td>Use masked <code>INFO</code> loggers or externalize tracing safely in <code>log4j2.xml</code>.</td>
               </tr>
+
+              <!-- RAML 1.0 CONTRACT RULES (10) -->
+              <tr data-cat="raml">
+                <td><code>RAML-001</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-error">Error</span></td>
+                <td>Invalid <code>#%RAML 1.0</code> header, YAML 1.2 syntax error, duplicate keys, missing <code>title</code>, or unsupported RAML version.</td>
+                <td>Fix RAML header, duplicate keys, or YAML structure at reported line.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-002</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-error">Error</span></td>
+                <td>Missing <code>!include</code> or <code>uses:</code> target, cyclic include, case mismatch, symlink/path-traversal escape, or remote <code>https://</code> fetch (<code>UNKNOWN</code>).</td>
+                <td>Ensure included files &amp; <code>exchange_modules/</code> exist locally with exact casing.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-003</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-error">Error</span></td>
+                <td>Reference to undeclared DataType, trait (<code>is:</code>), resourceType (<code>type:</code>), or <code>securedBy</code> scheme.</td>
+                <td>Declare the referenced type, trait, resourceType, or securityScheme locally or via <code>uses:</code>.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-004</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-warn">Warning</span></td>
+                <td>Inline or <code>!include</code> example fails type, required-property, enum, union, or array validation against declared DataType.</td>
+                <td>Align example payload with DataType schema (sensitive values are redacted in reports).</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-005</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-warn">Warning</span></td>
+                <td>Undeclared URI template parameter, missing 2xx/4xx response contract on a method, or missing body type/example.</td>
+                <td>Declare all <code>{uriParams}</code>, explicit 2xx/error responses, and response body types.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-006</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-warn">Warning</span></td>
+                <td>Endpoint has no effective <code>securedBy</code> scheme or overrides root security with <code>securedBy: [null]</code> (anonymous).</td>
+                <td>Apply a declared <code>securityScheme</code> or explicitly document public endpoints.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-007</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-info">Info</span></td>
+                <td>Insecure <code>http://</code> <code>baseUri</code>, missing <code>securitySchemes</code> definition, or credential-like literal inside a RAML example.</td>
+                <td>Use <code>https://</code> in <code>baseUri</code>, define <code>securitySchemes</code>, and use synthetic examples.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-008</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-error">Error</span></td>
+                <td>Request-breaking diff vs baseline RAML (removed resource/method, newly required field/param/header, narrowed enum/type).</td>
+                <td>Preserve backward compatibility for existing consumers or bump API major version.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-009</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-error">Error</span></td>
+                <td>Response-breaking diff vs baseline RAML (removed 2xx status/media type, removed response property, removed enum value).</td>
+                <td>Keep response changes additive and backward-compatible, or version the contract.</td>
+              </tr>
+              <tr data-cat="raml">
+                <td><code>RAML-010</code></td>
+                <td>RAML 1.0</td>
+                <td><span class="sev-badge sev-warn">Warning</span></td>
+                <td>RAML operation has no matching APIkit route flow (<code>method:\path:config</code> or <code>method:\path:media\type:config</code>) or orphan APIkit flow.</td>
+                <td>Generate or align APIkit route flow name with the RAML operation and router config.</td>
+              </tr>
             </tbody>
           </table>
         </div>
         <div id="rule-empty-state" style="display:none; padding:18px; text-align:center; color:var(--text-muted); font-size:0.9rem;">
-          No rules match your current search filter. Try clearing the search box or switching to <strong>All (27)</strong>.
+          No rules match your current search filter. Try clearing the search box or switching to <strong>All (37)</strong>.
         </div>
       </section>
 
@@ -1713,7 +1960,7 @@ jobs:
           <div class="role-card">
             <h3>⚡ Senior Mule Developers</h3>
             <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6; margin:0;">
-              Stop losing hours on repetitive manual PR comments. Get 1-click Quick Fixes (<kbd>Ctrl+.</kbd>), safe Fix All diff previews, YAML Env Diff, and instant Flow Visualizer navigation (<kbd>Ctrl+Shift+V</kbd>).
+              Stop losing hours on repetitive manual PR comments. Get 1-click Quick Fixes (<kbd>Ctrl+.</kbd>), Git change-impact review (<kbd>Ctrl+Alt+M, C</kbd>), YAML Env Diff, RAML 1.0 checks (<kbd>Ctrl+Alt+M, L</kbd>), and Flow Visualizer navigation (<kbd>Ctrl+Alt+M, V</kbd>).
             </p>
           </div>
           <div class="role-card">
@@ -1738,17 +1985,17 @@ jobs:
 
         <div class="faq-item">
           <h3>Q: Does MuleGuard upload any code, XML, or credentials to external servers?</h3>
-          <p><strong>No, never.</strong> MuleGuard is 100% offline, zero-telemetry, and air-gapped safe. Both the VS Code extension and the Maven plugin run pure in-memory static analysis locally.</p>
+          <p><strong>No by default.</strong> Deterministic 37-rule linting, RAML 1.0 review, offline HTML flow diagrams, and Maven builds run 100% locally with zero telemetry. Optional AI features (<code>muleguard.ai.enabled</code>) are off by default, store keys in VS Code <code>SecretStorage</code>, and redact credentials with preview confirmation.</p>
         </div>
 
         <div class="faq-item">
           <h3>Q: How is MuleGuard different from SonarQube?</h3>
-          <p>Generic static analyzers lack native understanding of Mule 4 XML semantics, APIkit routing conventions, DataWeave 2.0 streaming/null-safety contracts, MUnit transitive coverage, and HTTP worker timeouts. MuleGuard enforces 27+ Mule-specific rules plus a 91-criteria 7-step code review checklist out of the box.</p>
+          <p>Generic static analyzers lack native understanding of Mule 4 XML semantics, APIkit media-type routing, RAML 1.0 breaking diffs, DataWeave 2.0 streaming/null-safety contracts, offline <code>.m2</code> JAR dependency resolution, MUnit transitive coverage, and HTTP worker timeouts across 37 Mule-specific rules.</p>
         </div>
 
         <div class="faq-item">
           <h3>Q: Can I use it in Anypoint Studio 7.x without switching to VS Code?</h3>
-          <p><strong>Yes!</strong> Add <code>io.github.niranjanpotter:muleguard-maven-plugin:1.1.0</code> inside <code>&lt;build&gt;&lt;plugins&gt;</code> in your <code>pom.xml</code> (no <code>&lt;dependencies&gt;</code> entry needed) and run <code>mvn muleguard:check</code> in Anypoint Studio's built-in Terminal (<strong>Show In ➔ Terminal</strong>) or trigger via MUnit with full v1.1.0 rule parity.</p>
+          <p><strong>Yes!</strong> Add <code>io.github.niranjanpotter:muleguard-maven-plugin:1.1.1</code> inside <code>&lt;build&gt;&lt;plugins&gt;</code> in your <code>pom.xml</code> (no <code>&lt;dependencies&gt;</code> entry needed) and run <code>mvn muleguard:check</code> in Anypoint Studio's built-in Terminal (<strong>Show In ➔ Terminal</strong>) or trigger via MUnit with full v1.1.1 rule parity.</p>
         </div>
 
         <div class="faq-item">

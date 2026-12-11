@@ -1431,7 +1431,7 @@
       heading: 'Agentic AI, MCP Governance & Who Actually Runs the Tool',
       insight: 'I learned this the hard way: never let an AI agent call an ERP using a shared "god-mode" token. Use Workato Verified User Access (VUA) or MuleSoft Agent Fabric scoped OAuth so the AI only sees what that specific logged-in user is allowed to see.',
       rows: [
-        ['MuleSoft (docs.mulesoft.com)', 'Agent Fabric + Agent Brokers (agent-network.yaml) + A2A (Agent-to-Agent) + MCP Bridges (OAS 3.1/3.2 -> MCP tools)', 'Best when you need deep control across hybrid clouds and multi-agent networks'],
+        ['MuleSoft (docs.mulesoft.com)', 'Agent Fabric + Exchange Agent Scanners (M365 Copilot & ServiceNow AI Agents) + A2A + MCP Bridge OAS 3.1/3.2 (HTTP QUERY + structuredContent)', 'Best when you need deep control across hybrid clouds, external AI scanners, and multi-agent networks'],
         ['Workato (docs.workato.com)', 'Workato ONE Agent Studio ("Genies") + Enterprise MCP + Verified User Access (VUA) + Slack/Teams Human-in-the-Loop', 'Best when your business team wants fast workflows that still respect user OAuth permissions'],
         ['Salesforce (developer.salesforce.com)', 'Agentforce Topics & Actions + External Services (OpenAPI -> Agent Actions) + Data Cloud grounding', 'Best if your sales & service teams already live inside Salesforce all day'],
         ['SAP (store.sap.com / BTP)', 'SAP BTP AI Core + Side-by-Side Clean Core extensions exposing governed OData v4 / SAP Graph actions', 'Best for SAP-heavy shops that can\'t touch core S/4HANA ABAP']
@@ -1451,7 +1451,7 @@
       heading: 'Gateways That Guard Both APIs and AI Agents',
       insight: 'You don\'t want two separate gateways — one for REST APIs and another for AI agents. MuleSoft Omni Gateway (the new Flex Gateway) and Workato API Edge Gateway let you enforce rate limits, auth, and PII rules in one place.',
       rows: [
-        ['MuleSoft', 'Omni Gateway (evolution of Flex Gateway) — one lightweight Envoy gateway for REST, GraphQL, MCP & AI agents', 'Runs anywhere (Kubernetes, VMs, cloud) to protect Mule and non-Mule APIs'],
+        ['MuleSoft', 'Omni Gateway v1.15.0 (Envoy v1.40.0 + Fluent Bit v5.1.3 + OAS 3.2 Schema Validation) + Open Policies for AWS API Gateway, Apigee, Azure APIM & Kong', 'Runs anywhere (Kubernetes, RHEL 9, VMs, AWS API Gateway) to protect Mule, REST, and MCP traffic uniformly'],
         ['Workato', 'API Edge Gateway (EGW) — runs inside your private network while managed from Workato cloud + RBAC 2.0', 'Keeps sensitive banking/healthcare payloads inside your firewall'],
         ['Salesforce', 'External Services + Named Credentials + MuleSoft API Manager / Shield Event Monitoring', 'Simple declarative OAuth/mTLS callouts straight from Flow and Agentforce'],
         ['SAP Integration Suite', 'SAP API Management + Developer Hub (rate limits, OAuth, threat protection, OData v4)', 'Standard gateway for governing SAP OData and partner APIs']
@@ -1461,7 +1461,7 @@
       heading: 'Clean Core, Zero-Copy Data & Modern IDEs',
       insight: 'Copying the same customer table into 5 different databases is why teams spend Fridays fixing sync bugs. Use Salesforce Data Cloud Zero-Copy and SAP Clean Core on BTP so the data stays in one place.',
       rows: [
-        ['MuleSoft', 'CloudHub 2.0 (Kubernetes Private Spaces) + Anypoint Code Builder (VS Code) + MuleSoft Vibes AI assistant', 'Full pro-code power with Terraform GitOps and OpenTelemetry traces'],
+        ['MuleSoft', 'Mule 4.13.2 / 4.9.24 LTS + CH2 3-Month Self-Upgrade Policy + Studio 7.29.2 + IDP Excel (.xlsx) Extraction + FTPS v3.0.0 / SF v11.5.2 (API v68.0)', 'Full pro-code power with OpenTelemetry traces, native .xlsx IDP parsing, and Maven CI/CD quality gates'],
         ['Workato', 'Low-code Recipes + AIRO Connector Builder + Collaborator Groups (RBAC 2.0)', 'Fastest build speed when IT and business teams co-own automations'],
         ['Salesforce', 'Data Cloud Zero-Copy Federation (Snowflake / Databricks / BigQuery) + Apex/Flow hooks', 'Live 360 customer data in Salesforce without copying terabytes of warehouse tables'],
         ['SAP Integration Suite', 'Clean Core side-by-side extensibility on SAP BTP + SAP Graph unified model + OData v4', 'Keeps S/4HANA upgrades clean by banning custom ABAP modifications in the core']

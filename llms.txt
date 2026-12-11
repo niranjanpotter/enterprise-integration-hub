@@ -20,6 +20,6 @@
 - Fetch https://niranjanpotter.dpdns.org/llms-full.txt for full tool documentation or https://niranjanpotter.dpdns.org/privacy for the zero-storage privacy guarantee.
 
 ## Companion MuleSoft Learning & Interview Ecosystem
-- [MuleSoft Engineering Blog — 48 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
+- [MuleSoft Engineering Blog — 52 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
 - [345 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 48 curriculum modules.
 - [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)

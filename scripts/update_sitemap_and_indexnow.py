@@ -24,7 +24,7 @@ def discover_html_pages():
     pages = []
     for path in sorted(glob.glob(os.path.join(REPO_DIR, "*.html"))):
         fname = os.path.basename(path)
-        if fname.startswith("backup-") or fname.startswith("404"):
+        if fname.startswith("backup-") or fname.startswith("404") or fname in {"about.html", "privacy.html"}:
             continue
         if fname == "index.html":
             continue
@@ -47,7 +47,7 @@ def build_sitemap_xml(pages):
         prio = "0.95" if "auto-json-to-dataweave" in fname else "0.9"
         lines.extend([
             "  <url>",
-            f"    <loc>{BASE_URL}/{fname}</loc>",
+            f"    <loc>{BASE_URL}/{fname[:-5]}</loc>",
             f"    <lastmod>{TODAY}</lastmod>",
             "    <changefreq>weekly</changefreq>",
             f"    <priority>{prio}</priority>",

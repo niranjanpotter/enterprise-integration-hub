@@ -1316,8 +1316,17 @@
     var st = document.getElementById('verify-status');
     if (!inp || !out) return;
 
+  function setStatusChip(el, cls, text) {
+    if (!el) return;
+    el.textContent = '';
+    var span = document.createElement('span');
+    span.className = 'status-chip ' + cls;
+    span.textContent = text;
+    el.appendChild(span);
+  }
+
     var parsed = extractHostname(inp.value);
-    if (st) st.innerHTML = '<span class="status-chip status-warn">⏳ Probing ' + parsed.host + ' (HTTPS + CORS + Cloudflare 1.1.1.1 Live DNS)...</span>';
+    setStatusChip(st, 'status-warn', '⏳ Probing ' + parsed.host + ' (HTTPS + CORS + Cloudflare 1.1.1.1 Live DNS)...');
     out.textContent = 'Running real-time HTTPS latency probe, CORS header check, and Cloudflare 1.1.1.1 DoH DNS lookup for ' + parsed.url + ' ...';
 
     var t0 = performance.now();
@@ -1364,9 +1373,7 @@
       var dnsLists = results[1];
       var allDns = [].concat(dnsLists[0], dnsLists[1], dnsLists[2], dnsLists[3]);
       if (st) {
-        st.innerHTML = isOnline
-          ? '<span class="status-chip status-ok">🌐 Live Verified: ' + parsed.host + ' is ONLINE (' + allDns.length + ' Live DNS Records Found)</span>'
-          : '<span class="status-chip status-err">⚠️ Could Not Reach ' + parsed.host + '</span>';
+        setStatusChip(st, isOnline ? 'status-ok' : 'status-err', isOnline ? '🌐 Live Verified: ' + parsed.host + ' is ONLINE (' + allDns.length + ' Live DNS Records Found)' : '⚠️ Could Not Reach ' + parsed.host);
       }
       out.textContent = [
         '=== 1. REAL-TIME HTTPS & CORS PROBE (' + new Date().toISOString() + ') ===',

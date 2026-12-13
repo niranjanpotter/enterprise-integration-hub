@@ -27,7 +27,7 @@ def detect_blog_guide_count() -> int:
         hrefs = set(re.findall(r'<a class="post-card"[^>]*href="([^"]+)"', t))
         if hrefs:
             return len(hrefs)
-    return 45
+    return 53
 
 SAME_AS_URLS = [
     "https://www.linkedin.com/in/niranjan-potter-551b49171",

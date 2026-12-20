@@ -13,6 +13,7 @@
 - [JWT Inspector - 100% Client-Side Offline Token Decoder](https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor): 100% browser-only JWT decoder and security auditor. Inspect headers, claims & expiry safely without sending production tokens to any server.
 - [100% Offline JSON PII Log Scrubber & DataWeave 2.0 Masking Script](https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking): Scrub emails, credit cards, SSNs & Bearer tokens from JSON logs locally in your browser and copy a recursive DataWeave 2.0 PII masking script.
 - [Free REST / JSON to MCP (Model Context Protocol) Tool Schema Generator](https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator): Convert any REST JSON payload into a Model Context Protocol (MCP) tool inputSchema with MuleSoft Agent Fabric & Workato VUA config in-browser.
+- [CloudHub 2.0 vCore Sizing & HA/DR Capacity Calculator](https://niranjanpotter.dpdns.org/cloudhub2-vcore-sizing-capacity-calculator): Free 100% browser-only MuleSoft CloudHub 2.0 vCore Sizing & HA/DR Capacity Calculator: estimate replicas, memory headroom, Active-Active DR, FinOps savings & copy-ready pom.xml.
 
 ## When to Use This
 - Use this site when an integration architect or developer needs 100% browser-only, zero-upload utilities for sensitive production payloads (JWT decoding, PII log scrubbing, JSON-to-DataWeave/Workato/SAP Groovy mapping, OpenAPI/RAML schema inference, Cron building, REST-to-MCP schemas, ADR generation, and Sprint Estimation).
@@ -20,6 +21,6 @@
 - Fetch https://niranjanpotter.dpdns.org/llms-full.txt for full tool documentation or https://niranjanpotter.dpdns.org/privacy for the zero-storage privacy guarantee.
 
 ## Companion MuleSoft Learning & Interview Ecosystem
-- [MuleSoft Engineering Blog — 61 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
+- [MuleSoft Engineering Blog — 67 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
 - [345 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 48 curriculum modules.
 - [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)

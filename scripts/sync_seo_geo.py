@@ -129,7 +129,7 @@ def update_sitemap_lastmod(urls: list[str]) -> None:
             [
                 "  <url>",
                 f"    <loc>{xml_escape(u)}</loc>",
-                "    <lastmod>2026-12-01</lastmod>",
+                "    <lastmod>2026-12-20</lastmod>",
                 f"    <changefreq>{'daily' if is_home else 'weekly'}</changefreq>",
                 f"    <priority>{'1.0' if is_home else '0.90'}</priority>",
                 "  </url>",
@@ -191,7 +191,7 @@ def write_llms_files(pages: list[dict]) -> None:
 
 
 def write_feed_xml(pages: list[dict]) -> None:
-    now_rfc = email.utils.format_datetime(datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc))
+    now_rfc = email.utils.format_datetime(datetime(2026, 12, 20, 10, 0, tzinfo=timezone.utc))
     items = []
     for pg in pages:
         items.append(

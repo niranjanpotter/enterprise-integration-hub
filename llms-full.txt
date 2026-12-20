@@ -1,4 +1,4 @@
-# Enterprise Integration Hub — Complete Tool & Blueprint Reference (11 Pages, Updated Dec 2026)
+# Enterprise Integration Hub — Complete Tool & Blueprint Reference (12 Pages, Updated Dec 2026)
 Canonical Root: https://niranjanpotter.dpdns.org/
 Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)
 Privacy Model: 100% client-side execution in browser JS — zero tokens, JSON payloads, or PII leave the user's machine.
@@ -94,3 +94,10 @@ URL: https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator
 Summary: Convert any REST JSON payload into a Model Context Protocol (MCP) tool inputSchema with MuleSoft Agent Fabric & Workato VUA config in-browser.
 - Q: What is an MCP inputSchema?
   A: In Model Context Protocol (MCP), inputSchema is a JSON Schema object that tells the LLM what parameters a tool accepts, their data types, and which fields are required.
+
+---
+## 12. CloudHub 2.0 vCore Sizing & HA/DR Capacity Calculator
+URL: https://niranjanpotter.dpdns.org/cloudhub2-vcore-sizing-capacity-calculator
+Summary: Free 100% browser-only MuleSoft CloudHub 2.0 vCore Sizing & HA/DR Capacity Calculator: estimate replicas, memory headroom, Active-Active DR, FinOps savings & copy-ready pom.xml.
+- Q: How do you calculate CloudHub 2.0 vCores for high availability?
+  A: Multiply your per-replica vCore size (0.1, 0.2, 0.5, or 1.0 vCore based on TPS, payload size, and <=65% peak heap headroom) by at least 2 HA replicas in Production and your DR topology factor (1.0x single region, 1.4x warm standby, 2.0x active-active).

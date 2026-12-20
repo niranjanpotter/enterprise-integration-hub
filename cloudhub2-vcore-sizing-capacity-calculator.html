@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudHub 2.0 vCore Sizing &amp; HA/DR Capacity Calculator | Enterprise Integration Hub</title>
+  <meta name="description" content="Free 100% browser-only MuleSoft CloudHub 2.0 vCore Sizing & HA/DR Capacity Calculator: estimate replicas, memory headroom, Active-Active DR, FinOps savings & copy-ready pom.xml.">
+  <link rel="canonical" href="https://niranjanpotter.dpdns.org/cloudhub2-vcore-sizing-capacity-calculator">
+  <meta property="og:title" content="CloudHub 2.0 vCore Sizing &amp; HA/DR Capacity Calculator">
+  <meta property="og:description" content="Calculate MuleSoft CloudHub 2.0 vCores, replicas, RAM headroom, DR multiplier, FinOps savings, and copy-ready pom.xml deployment XML in seconds.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://niranjanpotter.dpdns.org/cloudhub2-vcore-sizing-capacity-calculator">
+  <meta property="og:image" content="https://niranjanpotter.dpdns.org/assets/og-card.png?v=20261203">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0A'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%2322c55e'/%3E%3Cpath d='M18 20h28v6H25v6h18v6H25v6h21v6H18z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=9">
+  <script src="assets/app.js?v=9" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "CloudHub 2.0 vCore Sizing & HA/DR Capacity Calculator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web Browser", "url": "https://niranjanpotter.dpdns.org/cloudhub2-vcore-sizing-capacity-calculator", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://www.linkedin.com/in/niranjan-potter-551b49171"}, "datePublished": "2026-12-20", "dateModified": "2026-12-20"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate CloudHub 2.0 vCores for high availability?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply your per-replica vCore size (0.1, 0.2, 0.5, or 1.0 vCore based on TPS, payload size, and <=65% peak heap headroom) by at least 2 HA replicas in Production and your DR topology factor (1.0x single region, 1.4x warm standby, 2.0x active-active)."}}]}]}</script>
+  <style>
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0; }
+    .calc-field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text-muted, #94a3b8); }
+    .calc-field select, .calc-field input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.7); color: #f8fafc; font-size: 0.92rem; }
+    [data-theme="light"] .calc-field select, [data-theme="light"] .calc-field input { background: #fff; color: #0f172a; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+    .kpi-box { padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(34,197,94,0.32); background: rgba(34,197,94,0.07); }
+    .kpi-box span { display: block; font-size: 0.76rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-box strong { display: block; font-size: 1.45rem; font-weight: 800; color: #22c55e; margin-top: 4px; }
+    .xml-out { background: #090f1d; color: #e2e8f0; border: 1px solid rgba(56,189,248,0.32); border-radius: 12px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; white-space: pre-wrap; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">NP</span>
+        <span class="brand-text">
+          <span class="brand-title">Enterprise Integration Hub</span>
+          <span class="brand-sub">Curated &amp; Authored by Niranjan Potter</span>
+        </span>
+      </a>
+      <div class="header-ctas">
+        <a class="cta-sticky-primary" href="/#util-jwt">Decode My Token - Free</a>
+        <a class="cta-sticky-secondary" href="/#platform-radar">Try Integration Radar - Free</a>
+      </div>
+      <div class="header-right">
+        <button type="button" class="dots-menu-btn" id="dots-tool-btn" onclick="toggleDotsMenu()" aria-label="Choose a tool from list" aria-expanded="false" title="Quick Tool Switcher (Choose any tool)">
+          <span class="dots-icon" aria-hidden="true">⋮</span>
+          <span class="dots-label-txt">Tools</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle Dark/Light Theme">☀️</button>
+      </div>
+    </div>
+    <div class="dots-tool-drawer" id="dots-tool-drawer" role="region" aria-label="Quick Tool Switcher">
+      <div class="container">
+        <div class="dots-tool-head">
+          <div>
+            <div class="section-kicker" style="margin-bottom:2px;">⋮ Quick Tool Switcher • Jump Straight to Any Tool</div>
+            <strong style="font-size:1rem;">Select any interactive tool or standalone guide below:</strong>
+          </div>
+          <input type="search" id="dots-search-input" class="dots-search-input" oninput="filterDotsTools(this.value)" placeholder="Filter 18 tools (e.g. vCore, DataWeave, JWT, DNS, MCP, SAP, Cron)...">
+          <button type="button" class="btn btn-sm" onclick="toggleDotsMenu(false)">✕ Close</button>
+        </div>
+        <div class="dots-tool-grid" id="dots-tool-grid">
+          <a class="dots-tool-item" href="/#util-jwt"><span class="dots-tool-title">🔐 1. JWT Inspector &amp; Security Auditor</span><span class="dots-tool-sub">100% browser-side token decoder &amp; expiry check</span></a>
+          <a class="dots-tool-item" href="/#util-mapper"><span class="dots-tool-title">🧬 2. Auto JSON-to-JSON Mapper</span><span class="dots-tool-sub">Source + Target JSON → DataWeave 2.0, Workato &amp; SAP Groovy</span></a>
+          <a class="dots-tool-item" href="/#util-verify"><span class="dots-tool-title">🌐 3. Real-Time Website, CORS &amp; DNS Verifier</span><span class="dots-tool-sub">Live HTTPS latency, CORS check &amp; Cloudflare 1.1.1.1 DNS</span></a>
+          <a class="dots-tool-item" href="/#util-mcp"><span class="dots-tool-title">🤖 4. REST → MCP Tool Schema Generator</span><span class="dots-tool-sub">Convert REST JSON to AI Agent MCP inputSchema</span></a>
+          <a class="dots-tool-item" href="/#util-pii"><span class="dots-tool-title">🛡️ 5. Offline PII Log Scrubber &amp; Masker</span><span class="dots-tool-sub">Redact emails, cards, SSNs &amp; tokens + DataWeave 2.0 script</span></a>
+          <a class="dots-tool-item" href="/#util-cron"><span class="dots-tool-title">⏱️ 6. Mule 4 &amp; Quartz Cron Builder</span><span class="dots-tool-sub">6-field Quartz &amp; 5-field Linux cron translator + XML</span></a>
+          <a class="dots-tool-item" href="/#util-spec"><span class="dots-tool-title">📄 7. JSON → OpenAPI 3.0 &amp; RAML 1.0</span><span class="dots-tool-sub">Infer OpenAPI 3.0 YAML or RAML 1.0 DataType from JSON</span></a>
+          <a class="dots-tool-item" href="/#util-http"><span class="dots-tool-title">🚦 8. HTTP Status &amp; Retry Cheat Sheet</span><span class="dots-tool-sub">HTTP status retry rules, backoff &amp; DLQ routing</span></a>
+          <a class="dots-tool-item" href="/#platform-radar"><span class="dots-tool-title">🛰️ 9. 2026 Cross-Platform Radar</span><span class="dots-tool-sub">MuleSoft vs Workato vs Salesforce Agentforce vs SAP</span></a>
+          <a class="dots-tool-item" href="/#pattern-advisor"><span class="dots-tool-title">🧭 10. Pattern Advisor &amp; ADR Generator</span><span class="dots-tool-sub">Generate a 1-click Markdown ADR for your scenario</span></a>
+          <a class="dots-tool-item" href="/#blueprints"><span class="dots-tool-title">📐 11. Production Reference Blueprints</span><span class="dots-tool-sub">4 architecture SVG diagrams: SF↔SAP, Migration, MCP &amp; Mesh</span></a>
+          <a class="dots-tool-item" href="/#delivery-estimator"><span class="dots-tool-title">📊 12. Delivery &amp; Sprint Estimator</span><span class="dots-tool-sub">Calculate sprints, API counts &amp; QA buffer for SOW / Jira</span></a>
+          <a class="dots-tool-item" href="/#readiness-audit"><span class="dots-tool-title">✅ 13. 60-Second Readiness Scorecard</span><span class="dots-tool-sub">8-point pre-launch production resilience check</span></a>
+          <a class="dots-tool-item" href="/muleguard" style="border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.06);">
+            <span class="dots-tool-title">🛡️ 14. MuleGuard: VS Code &amp; Maven Suite ↗</span>
+            <span class="dots-tool-sub">Enterprise code review, security scanner, DataWeave advisor &amp; CI/CD quality gate</span>
+          </a>
+          <a class="dots-tool-item" href="/cloudhub2-vcore-sizing-capacity-calculator" style="border: 1px solid rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.06);">
+            <span class="dots-tool-title">☁️ 15. CloudHub 2.0 vCore Sizing Calculator</span>
+            <span class="dots-tool-sub">Interactive HA/DR vCore, RAM headroom &amp; FinOps estimator + pom.xml</span>
+          </a>
+          <a class="dots-tool-item" href="https://niranjanpotter.github.io/" target="_blank" rel="noopener noreferrer">
+            <span class="dots-tool-title">📘 16. MuleSoft 345 Q&amp;A Interview Hub ↗</span>
+            <span class="dots-tool-sub">Interactive Mule 4, DataWeave 2.0 &amp; CloudHub 2.0 scenario simulator</span>
+          </a>
+          <a class="dots-tool-item" href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener noreferrer">
+            <span class="dots-tool-title">📝 17. 67 MuleSoft Production Guides ↗</span>
+            <span class="dots-tool-sub">End-to-end setup labs: Mule 4.13, DW 2.13 JWT, Vibes, ACB &amp; Agent Fabric</span>
+          </a>
+          <a class="dots-tool-item" href="https://niranjanprofile.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <span class="dots-tool-title">🌐 18. Niranjan's Architect Portfolio ↗</span>
+            <span class="dots-tool-sub">Certifications, enterprise integration case studies &amp; contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-card">
+        <div class="section-kicker">100% Browser-Side Platform Architect Tool</div>
+        <h1>CloudHub 2.0 vCore Sizing &amp; HA/DR Capacity Calculator</h1>
+        <p style="opacity:0.86;max-width:74ch;">Estimate exact MuleSoft CloudHub 2.0 per-replica vCores, RAM headroom (&le;65% steady heap), Production HA + Multi-Region DR capacity, FinOps non-prod savings, and generate copy-ready <code>pom.xml</code> deployment XML.</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="c-workload">Workload Profile</label>
+            <select id="c-workload">
+              <option value="io">REST IO-Bound (SF / SAP / HTTP)</option>
+              <option value="cpu">Heavy DataWeave / Batch / SFTP / PGP</option>
+              <option value="kafka">High-TPS Kafka / Event Mesh</option>
+              <option value="light">Lightweight Webhook / Cron</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="c-tps">Peak TPS per API</label>
+            <input id="c-tps" type="number" min="1" max="5000" value="65">
+          </div>
+          <div class="calc-field">
+            <label for="c-payload">Avg Payload Size</label>
+            <select id="c-payload">
+              <option value="sm">&lt; 50 KB (Small JSON)</option>
+              <option value="md" selected>50 KB – 500 KB (Standard)</option>
+              <option value="lg">500 KB – 5 MB (Large XML/Batch)</option>
+              <option value="xl">&gt; 5 MB (Streaming File/EDI)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="c-apps">Total APIs in Domain</label>
+            <input id="c-apps" type="number" min="1" max="300" value="15">
+          </div>
+          <div class="calc-field">
+            <label for="c-replicas">Prod HA Replicas per App</label>
+            <select id="c-replicas">
+              <option value="2" selected>2 Replicas (Standard HA)</option>
+              <option value="3">3 Replicas (High-Burst HA)</option>
+              <option value="4">4 Replicas (Tier-1 Peak)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="c-dr">DR Topology Multiplier</label>
+            <select id="c-dr">
+              <option value="1.0">Single Region (1.0x)</option>
+              <option value="1.4" selected>Warm Standby Dual-Region (1.4x)</option>
+              <option value="2.0">Active-Active Dual-Region (2.0x)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box"><span>Per-Replica Size</span><strong id="out-unit">0.2 vCore</strong></div>
+          <div class="kpi-box"><span>Allocated RAM</span><strong id="out-ram">1.0 GB</strong></div>
+          <div class="kpi-box"><span>Total Prod vCores</span><strong id="out-prod">8.4 vC</strong></div>
+          <div class="kpi-box"><span>Non-Prod (FinOps)</span><strong id="out-nonprod">2.3 vC</strong></div>
+          <div class="kpi-box"><span>Total Recommended</span><strong id="out-total">10.7 vC</strong></div>
+        </div>
+
+        <p id="out-advice" style="font-size:0.92rem;opacity:0.92;margin:10px 0 14px;"></p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Copy-Ready <code>pom.xml</code> CloudHub 2.0 Deployment Block</strong>
+          <button type="button" class="btn btn-sm" id="btn-copy-xml">Copy XML</button>
+        </div>
+        <pre class="xml-out" id="out-xml"></pre>
+
+        <p style="margin-top:16px;font-size:0.88rem;">Need the full Governance, Business Groups &amp; FinOps guide? Read <a href="https://mulesoft.niranjanpotter.dpdns.org/mulesoft-anypoint-governance-business-groups-vcore-sizing-guide" target="_blank" rel="noopener noreferrer">Anypoint Platform Governance &amp; vCore Sizing Playbook ↗</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    const els = ['c-workload','c-tps','c-payload','c-apps','c-replicas','c-dr'].map(id => document.getElementById(id));
+    function calc(){
+      const wl = document.getElementById('c-workload').value;
+      const tps = Math.max(1, Number(document.getElementById('c-tps').value) || 50);
+      const pay = document.getElementById('c-payload').value;
+      const apps = Math.max(1, Number(document.getElementById('c-apps').value) || 10);
+      const reps = Number(document.getElementById('c-replicas').value) || 2;
+      const dr = Number(document.getElementById('c-dr').value) || 1.0;
+
+      let vc = 0.2, ram = '1.0 GB';
+      if (wl === 'light' && tps <= 25 && pay === 'sm') { vc = 0.1; ram = '500 MB'; }
+      else if (wl === 'cpu' || pay === 'lg' || pay === 'xl' || tps > 120) { vc = 0.5; ram = '2.0 GB'; }
+      if (tps > 300 || (wl === 'cpu' && pay === 'xl') || (wl === 'kafka' && tps > 250)) { vc = 1.0; ram = '4.0 GB'; }
+
+      const prod = +(vc * reps * apps * dr).toFixed(1);
+      const nonProd = +(Math.min(vc, 0.2) * 1.5 * apps * 0.5).toFixed(1); // 0.5x overnight FinOps stop
+      const total = +(prod + nonProd).toFixed(1);
+
+      document.getElementById('out-unit').textContent = vc + ' vCore';
+      document.getElementById('out-ram').textContent = ram;
+      document.getElementById('out-prod').textContent = prod + ' vC';
+      document.getElementById('out-nonprod').textContent = nonProd + ' vC';
+      document.getElementById('out-total').textContent = total + ' vC';
+      document.getElementById('out-advice').textContent =
+        'Recommendation: Deploy ' + reps + 'x ' + vc + ' vCore (' + ram + ' RAM each) in Rolling mode across Availability Zones. Non-prod estimate assumes 1x replica in Dev/QA with overnight FinOps auto-stop (-50% savings).';
+
+      document.getElementById('out-xml').textContent =
+        '<cloudhub2Deployment>\n' +
+        '  <muleVersion>4.9.24</muleVersion>\n' +
+        '  <replicas>' + reps + '</replicas>\n' +
+        '  <vCores>' + vc + '</vCores>\n' +
+        '  <deploymentModel>rolling</deploymentModel>\n' +
+        '  <objectStoreV2>true</objectStoreV2>\n' +
+        '</cloudhub2Deployment>';
+    }
+    els.forEach(e => e && e.addEventListener('input', calc));
+    document.getElementById('btn-copy-xml')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(document.getElementById('out-xml').textContent);
+      document.getElementById('btn-copy-xml').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('btn-copy-xml').textContent = 'Copy XML'; }, 1400);
+    });
+    calc();
+  })();
+  </script>
+</body>
+</html>

@@ -22,5 +22,5 @@
 
 ## Companion MuleSoft Learning & Interview Ecosystem
 - [MuleSoft Engineering Blog — 68 Hands-On Setup Guides](https://mulesoft.niranjanpotter.dpdns.org/): Step-by-step guides including MuleSoft IDP, DataWeave CLI (dw), Bitbucket Check-In (2026 API Tokens), Splunk HEC + Log4j2, Mule 4.13 JWT, Vibes, ACB, Omni Gateway & Agent Fabric.
-- [476 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 52 curriculum modules.
+- [480 MuleSoft Scenario Interview Questions & Mock Labs](https://niranjanpotter.github.io/): Interactive Q&As across 52 curriculum modules.
 - [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)
